@@ -48,9 +48,9 @@ import { OverlayModule } from '@angular/cdk/overlay';
         tabindex="0"
         (keydown)="onKeyDown($event)"
       >
-        <span class="combobox-label">
-          <span class="selected-label-text" [class.text-muted]="!value">{{ displayValue() }}</span>
-        </span>
+        <div class="combobox-label">
+          <span class="selected-label-text" [class.text-muted]="!value()">{{ displayValue() }}</span>
+        </div>
         
         <input 
           type="button"
@@ -75,7 +75,7 @@ import { OverlayModule } from '@angular/cdk/overlay';
       >
         <div class="popup-container shadow-sm border" role="listbox">
           <div class="listbox">
-            @if (showClear() && value) {
+            @if (showClear() && value()) {
               <div role="option" aria-selected="false" (click)="onOptionSelect(null, $event)" class="option-item text-danger">
                 <span class="option-text"><i class="bi bi-x me-2"></i>Clear Selection</span>
               </div>
@@ -83,13 +83,13 @@ import { OverlayModule } from '@angular/cdk/overlay';
             @for (opt of options(); track opt.value) {
               <div 
                 role="option" 
-                [attr.aria-selected]="value === opt.value"
+                [attr.aria-selected]="value() === opt.value"
                 (click)="onOptionSelect(opt.value, $event)" 
                 class="option-item" 
-                [class.selected]="value === opt.value"
+                [class.selected]="value() === opt.value"
               >
                 <span class="option-text">{{ opt.text }}</span>
-                @if (checkmark() && value === opt.value) {
+                @if (checkmark() && value() === opt.value) {
                   <span class="option-check bi bi-check2 text-primary"></span>
                 }
               </div>
@@ -117,7 +117,8 @@ import { OverlayModule } from '@angular/cdk/overlay';
       position: relative;
       align-items: center;
       width: 100%;
-      height: 40px;
+      min-height: 40px;
+      padding: 0.375rem 2.5rem 0.375rem 0.75rem;
       background-color: var(--white) !important;
       border: 1px solid var(--border-color, #ced4da) !important;
       border-radius: var(--border-radius, 0.375rem);
@@ -141,17 +142,14 @@ import { OverlayModule } from '@angular/cdk/overlay';
       opacity: 0.65;
     }
     .combobox-label {
-      position: absolute;
-      left: 0.75rem;
-      right: 2.5rem;
       display: flex;
       align-items: center;
+      flex: 1;
       pointer-events: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       font-size: 0.875rem;
       color: var(--text-color);
+      word-break: normal;
+      overflow-wrap: break-word;
     }
     .hidden-input {
       opacity: 0;
@@ -195,6 +193,21 @@ import { OverlayModule } from '@angular/cdk/overlay';
       padding: 0.3rem;
     }
     
+    /* Scrollbar Styling */
+    .listbox::-webkit-scrollbar {
+      width: 6px;
+    }
+    .listbox::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .listbox::-webkit-scrollbar-thumb {
+      background-color: var(--gray-400, #ced4da);
+      border-radius: 10px;
+    }
+    .listbox::-webkit-scrollbar-thumb:hover {
+      background-color: var(--gray-500, #adb5bd);
+    }
+    
     .option-item {
       display: flex;
       cursor: pointer;
@@ -215,9 +228,9 @@ import { OverlayModule } from '@angular/cdk/overlay';
     }
     .option-text {
       flex: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      word-break: normal;
+      overflow-wrap: break-word;
+      padding-right: 0.5rem;
     }
     .option-check {
       font-size: 1rem;
@@ -232,7 +245,7 @@ export class BaseSelectOptionComponent implements ControlValueAccessor {
   checkmark = input<boolean>(true);
   showClear = input<boolean>(true);
 
-  value: any = null;
+  value = signal<any>(null);
   isOpen = signal(false);
   disabled = signal(false);
   originWidth: number | string = '100%';
@@ -243,16 +256,17 @@ export class BaseSelectOptionComponent implements ControlValueAccessor {
   @ViewChild('origin', { read: ElementRef }) originEl?: ElementRef;
 
   displayValue = computed(() => {
-    if (this.value === null || this.value === undefined) {
+    const currentVal = this.value();
+    if (currentVal === null || currentVal === undefined) {
       return this.placeholder();
     }
     const opts = this.options();
-    const selected = opts.find(o => o.value === this.value);
+    const selected = opts.find(o => o.value == currentVal);
     return selected ? selected.text : this.placeholder();
   });
 
   writeValue(val: any): void {
-    this.value = val;
+    this.value.set(val);
   }
 
   registerOnChange(fn: any): void {
@@ -291,7 +305,7 @@ export class BaseSelectOptionComponent implements ControlValueAccessor {
 
   onOptionSelect(val: any, event: Event) {
     event.stopPropagation();
-    this.value = val;
+    this.value.set(val);
     this.onChange(val);
     this.closeDropdown();
   }

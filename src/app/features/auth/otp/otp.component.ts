@@ -29,6 +29,7 @@ export class OtpComponent implements OnInit {
 
     // Track indices for template iteration
     otpIndices = Array.from({ length: 6 }, (_, i) => i);
+    currentYear = new Date().getFullYear();
 
     constructor() {
         afterNextRender(() => {
