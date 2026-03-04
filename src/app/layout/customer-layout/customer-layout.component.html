@@ -1,0 +1,14 @@
+<div class="customer-layout">
+    <app-customer-sidebar #sidebarRef (collapsedChange)="sidebarCollapsed.set($event)"></app-customer-sidebar>
+
+    <!-- Mobile hamburger -->
+    <button class="mobile-menu-btn d-lg-none" (click)="openMobileSidebar()">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <main class="content-wrapper" [class.sidebar-collapsed]="sidebarCollapsed()">
+        <div class="container-fluid p-lg-4 p-3">
+            <router-outlet />
+        </div>
+    </main>
+</div>

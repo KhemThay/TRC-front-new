@@ -1,1 +1,166 @@
-/* You can add global styles to this file, and also import other style files */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap");
+
+@import "flatpickr/dist/flatpickr.css";
+@import './assets/styles/tokens.css';
+
+* {
+    font-family: "Inter", "Kantumruy Pro", sans-serif;
+}
+
+body {
+    background-color: var(--background-color) !important;
+}
+
+.text-default {
+    color: var(--clr-default) !important;
+}
+
+.text-warning {
+    color: var(--clr-warning) !important;
+}
+
+.text-success {
+    color: var(--clr-success) !important;
+}
+
+.text-danger {
+    color: var(--clr-danger) !important;
+}
+
+.text-limit-2-lines {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+}
+
+/* table td:nth-last-child(2) {
+    width: 100%;
+} */
+
+.btn-primary {
+    background-color: var(--primary) !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: var(--border-radius) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--secondary) !important;
+    color: var(--white) !important;
+}
+
+.btn-outline-primary {
+    color: var(--primary) !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: inset 0 0 0 1px var(--primary) !important;
+    border-radius: var(--border-radius) !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: var(--secondary) !important;
+    color: var(--white) !important;
+    box-shadow: inset 0 0 0 1px var(--secondary) !important;
+}
+
+.form-control {
+    transition: none !important;
+    background-color: transparent !important;
+    border-color: var(--border-color) !important;
+    box-shadow: none !important;
+    border-radius: var(--border-radius) !important;
+}
+
+.form-control:focus {
+    background-color: transparent !important;
+    border-color: var(--primary) !important;
+    box-shadow: none !important;
+}
+
+.ts-wrapper.focus .ts-control,
+.ts-control:focus {
+    background-color: transparent !important;
+    border-color: var(--primary) !important;
+    box-shadow: none !important;
+}
+
+.ts-dropdown {
+    border-radius: var(--border-radius);
+    border: none !important;
+    z-index: 1000 !important;
+    position: absolute;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+/* -- Animation -- */
+.page-fadeInUp {
+    animation: fadeInUp 0.35s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+.p-select-list {
+    background: var(--white) !important;
+    padding: 0.3rem !important;
+}
+
+.p-select-option {
+    color: var(--text-color) !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    transition: background-color 0.2s !important;
+}
+
+.p-select-option:hover,
+.p-select-option.p-focus {
+    background-color: var(--bg-badge-secondary, #f1f5f9) !important;
+}
+
+.p-select-option.p-select-option-selected {
+    background-color: var(--primary-light, #e7f1ff) !important;
+    color: var(--primary) !important;
+    font-weight: 500;
+}
+
+/* -- AG Grid Pagination Overrides -- */
+.ag-picker-field-wrapper:where(.ag-picker-has-focus),
+.ag-picker-field-wrapper:where(:focus-within) {
+    outline: none !important;
+    border-color: var(--primary) !important;
+    box-shadow: none !important;
+}
+
+.p-select-option-check,
+.p-select-option-check svg,
+.p-select-option[data-p-highlight="true"] .p-icon {
+    color: var(--primary) !important;
+    fill: var(--primary) !important;
+}
+
+.p-select-clear-icon,
+.p-icon {
+    color: var(--gray-500, #adb5bd) !important;
+}
+
+.p-inputtext {
+    box-shadow: none !important;
+}

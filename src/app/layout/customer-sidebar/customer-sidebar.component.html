@@ -1,0 +1,89 @@
+<aside class="sidebar" [class.collapsed]="isCollapsed()" [class.mobile-open]="isMobileOpen()">
+    <div class="sidebar-brand">
+        @if (!isCollapsed()) {
+        <img style="width: 100%; max-height: 50px; object-fit: contain;" src="assets/images/logo.png" alt="MPTC Logo">
+        } @else {
+        <img style="width: 36px; height: 36px; object-fit: contain;" src="assets/images/logo-collapse.webp" alt="MPTC">
+        }
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <nav class="sidebar-nav">
+        @for (item of navItems; track item.route) {
+        <a [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.exact }"
+            class="nav-item" [pTooltip]="isCollapsed() ? item.label : ''" tooltipPosition="right">
+            <i [ngClass]="['bi', item.icon, 'nav-icon']"></i>
+            <span class="nav-label">{{ item.label }}</span>
+        </a>
+        }
+    </nav>
+
+    <div class="sidebar-actions mt-auto">
+        <button class="nav-item action-btn" [pTooltip]="isCollapsed() ? 'ផ្ទៃភ្លឺ' : ''" tooltipPosition="right">
+            <i class="bi nav-icon bi-sun-fill text-warning"></i>
+            <span class="nav-label">ផ្ទៃភ្លឺ</span>
+        </button>
+
+        <div class="dropdown-wrapper">
+            <button class="nav-item action-btn" [pTooltip]="isCollapsed() ? 'ភាសាខ្មែរ' : ''" tooltipPosition="right">
+                <i class="bi bi-translate nav-icon"></i>
+                <span class="nav-label flex-grow-1">ភាសាខ្មែរ</span>
+                <i class="bi bi-chevron-up chevron"></i>
+            </button>
+        </div>
+
+        <button class="nav-item action-btn profile-btn" (click)="showProfileModal.set(true)"
+            [pTooltip]="isCollapsed() ? (authStore.currentUser()?.username || 'Profile') : ''" tooltipPosition="right">
+            <div class="avatar-circle nav-icon overflow-hidden">
+                @if (authStore.currentUser()?.avatar) {
+                <img [src]="authStore.currentUser()?.avatar" alt="Avatar" class="avatar-img">
+                } @else {
+                <i class="bi bi-person-fill"></i>
+                }
+            </div>
+            <span class="nav-label flex-grow-1 text-truncate">{{ authStore.currentUser()?.username || 'Customer Profile'
+                }}</span>
+        </button>
+    </div>
+
+    <div class="sidebar-footer">
+        <div class="footer-content">
+            <button class="toggle-btn" (click)="toggleSidebar()" [pTooltip]="isCollapsed() ? 'ពង្រីក' : 'បង្រួម'"
+                tooltipPosition="right">
+                <i class="bi" [ngClass]="isCollapsed() ? 'bi-chevron-right' : 'bi-chevron-left'"></i>
+            </button>
+        </div>
+    </div>
+</aside>
+
+<app-base-modal [(isOpen)]="showProfileModal" title="Profile Information">
+    <div class="d-flex align-items-center mb-4">
+        <div class="overflow-hidden me-3"
+            style="width: 60px; height: 60px; background: rgba(0, 61, 124, 0.1); border-radius: 50%;">
+            <img style="width: 60px; height: 60px; object-fit: cover;" [src]="authStore.currentUser()?.avatar" alt="">
+        </div>
+        <div>
+            <h5 class="mb-1 text-dark fw-bold">{{ authStore.currentUser()?.username || 'Customer' }}</h5>
+            <span class="badge bg-light text-dark border">{{ authStore.currentUser()?.role?.name || 'Customer' }}
+                Role
+            </span>
+        </div>
+    </div>
+
+    <ng-template #footer>
+        <div class="d-flex w-100 gap-3">
+            <app-base-button class="w-100" variant="outline-primary" [isFullWidth]="true">
+                រក្សាទុក
+            </app-base-button>
+            <app-base-button class="w-100" variant="danger" (btnClick)="handleLogout()" [isFullWidth]="true">
+                <i class="bi bi-box-arrow-right me-1"></i> ចាកចេញ
+            </app-base-button>
+        </div>
+    </ng-template>
+</app-base-modal>
+
+<!-- Mobile backdrop -->
+@if (isMobileOpen()) {
+<div class="sidebar-backdrop" (click)="closeMobile()"></div>
+}

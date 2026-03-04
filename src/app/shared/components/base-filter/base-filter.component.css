@@ -1,0 +1,188 @@
+.filter-container {
+    display: block;
+    margin-bottom: 16px;
+    /* mb-3 standard */
+}
+
+/* ===== Tabs Row ===== */
+.filter-tabs {
+    display: flex;
+    align-items: center;
+    background: #f1f5f9;
+    border-radius: var(--border-radius);
+    width: fit-content;
+    padding: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+    height: 40px;
+    /* Aligned with other controls */
+}
+
+.filter-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px;
+    height: 100%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    user-select: none;
+    position: relative;
+    border-radius: 0;
+    /* Important for button group look */
+}
+
+/* Vertical Separator */
+.filter-tab:not(:first-child):not(.active):not(.active + .filter-tab)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 25%;
+    height: 50%;
+    width: 1px;
+    background: #cbd5e1;
+}
+
+.filter-tab:hover:not(.active) {
+    background: rgba(0, 0, 0, 0.02);
+    color: #334155;
+}
+
+.filter-tab.active {
+    background: var(--primary);
+    color: white;
+}
+
+.tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    transition: all 0.2s;
+}
+
+.filter-tab.active .tab-badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* ===== Filter Bar ===== */
+.filter-bar-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+/* ===== Search ===== */
+.filter-search-wrapper {
+    flex: 1;
+    min-width: 300px;
+}
+
+.filter-search {
+    width: 100%;
+}
+
+.search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #cbd5e0;
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+.search-clear:hover {
+    color: #4a5568;
+}
+
+/* ===== Filter Controls ===== */
+.filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.filter-group {
+    min-width: 0;
+    max-width: 240px;
+    flex: 1 1 auto;
+}
+
+/* ===== Reset Button ===== */
+.reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    height: 40px;
+    border: 1.5px solid rgba(220, 53, 69, 0.2);
+    border-radius: var(--border-radius);
+    background: rgba(220, 53, 69, 0.06);
+    color: #DC3545;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    font-family: inherit;
+}
+
+.reset-btn:hover {
+    background: rgba(220, 53, 69, 0.12);
+    border-color: rgba(220, 53, 69, 0.35);
+}
+
+.active-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #DC3545;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 767.98px) {
+    .filter-search {
+        min-width: 100%;
+        max-width: 100%;
+    }
+
+    .filter-controls {
+        width: 100%;
+        justify-content: stretch;
+    }
+
+    .filter-group {
+        min-width: 0;
+        max-width: 100%;
+    }
+}

@@ -1,0 +1,33 @@
+<div style="background-color: var(--background-color);"
+    class="w-100 vh-100 d-flex flex-column align-items-center justify-content-center px-3">
+    <div class="w-100 page-fadeInUp card shadow-sm border-0 rounded-3 p-4" style="max-width: 450px;">
+        <div class="text-center">
+            <img src="/assets/images/logo.png" alt="MPTC Logo">
+            <h4 class="mt-4 text-default">ចូលប្រើប្រាស់ប្រព័ន្ធចុះបញ្ជីអេឡិកត្រូនិក</h4>
+        </div>
+
+        <hr class="text-default">
+
+        <form (submit)="$event.preventDefault(); handleLogin()">
+            <div class="mb-3">
+                <app-base-input [error]="errors.username()" type="text" label="ឈ្មោះចូលប្រើប្រាស់" [required]="true"
+                    [(value)]="username" placeholder="សូមបញ្ចូលឈ្មោះចូលប្រើប្រាស់" (blurEvent)="onUsernameBlur()">
+                </app-base-input>
+            </div>
+            <div class="mb-4">
+                <app-base-input [error]="errors.password()" type="password" label="លេខសម្ងាត់" [required]="true"
+                    [(value)]="password" placeholder="សូមបញ្វូលលេខសម្ងាត់" (blurEvent)="onPasswordBlur()">
+                </app-base-input>
+            </div>
+
+            <app-base-button [isLoading]="authStore.isLoading()" btnType="submit" class="w-100" btnClass="py-2"
+                variant="primary" [isDisabled]="authStore.isLoading()">
+                @if (authStore.isLoading()) {
+                <span>កំពុងផ្ទៀងផ្ទាត់...</span>
+                } @else {
+                <span>ចូលប្រើប្រាស់</span>
+                }
+            </app-base-button>
+        </form>
+    </div>
+</div>

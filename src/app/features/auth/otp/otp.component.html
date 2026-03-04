@@ -1,0 +1,53 @@
+<div style="background-color: var(--background-color);"
+    class="w-100 vh-100 d-flex flex-column align-items-center justify-content-center px-3">
+    <div class="w-100 card page-fadeInUp shadow-sm border-0 rounded-3 p-4" style="max-width: 450px;">
+        <div class="text-center">
+            <img src="assets/images/logo.png" alt="Logo">
+            <h4 class="mt-4 text-default">ចូលប្រើប្រាស់ប្រព័ន្ធចុះបញ្ជីអេឡិកត្រូនិក</h4>
+        </div>
+
+        <hr class="text-default">
+
+        @if (apiError()) {
+        <div class="alert alert-danger py-2 text-center" role="alert">
+            {{ apiError() }}
+        </div>
+        }
+
+        <form (submit)="$event.preventDefault(); handleOtp()">
+            <div class="mb-4">
+                <label class="form-label mb-2 fw-medium text-default">
+                    បញ្ជាក់កូដ OTP
+                    <span class="text-danger">*</span></label>
+                <div class="d-flex justify-content-between gap-2" dir="ltr">
+                    @for (idx of otpIndices; track idx) {
+                    <input #otpInput type="text" inputmode="numeric" maxlength="1"
+                        class="form-control text-center text-default fw-bold fs-4"
+                        [ngClass]="{ 'is-invalid border-danger': errors.otp() }" style="width: 3.5rem; height: 3.5rem;"
+                        [value]="otpDigits()[idx]" (input)="onInput($event, idx)" (keydown)="onKeydown($event, idx)"
+                        (paste)="onPaste($event)" />
+                    }
+                </div>
+                @if (errors.otp()) {
+                <div class="text-danger mt-1 small">
+                    {{ errors.otp() }}
+                </div>
+                }
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between gap-3">
+                <app-base-button (btnClick)="goBack()" class="w-50" btnClass="py-2" variant="outline-primary">
+                    <span>ត្រឡប់ក្រោយ</span>
+                </app-base-button>
+                <app-base-button [isLoading]="authStore.isLoading()" class="w-50" btnClass="py-2" btnType="submit"
+                    variant="primary" [isDisabled]="authStore.isLoading()">
+                    @if (authStore.isLoading()) {
+                    <span>កំពុងផ្ទៀងផ្ទាត់...</span>
+                    } @else {
+                    <span>បញ្ជាក់</span>
+                    }
+                </app-base-button>
+            </div>
+        </form>
+    </div>
+</div>

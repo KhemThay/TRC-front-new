@@ -1,0 +1,60 @@
+.stat-card {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.stat-icon {
+    font-size: 1.1rem;
+    color: var(--text-color);
+}
+
+.stat-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-color, #595959);
+}
+
+.stat-info-icon {
+    font-size: 0.9rem;
+    color: var(--primary);
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color, #333);
+    line-height: 1.2;
+}
+
+.stat-trend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.trend-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.trend-badge.trend-up {
+    color: var(--clr-success);
+}
+
+.trend-badge.trend-down {
+    color: var(--clr-danger);
+}
+
+.trend-label {
+    font-size: 0.75rem;
+    color: #999;
+}

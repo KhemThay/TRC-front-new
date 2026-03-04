@@ -1,0 +1,94 @@
+import { Component, OnInit, inject, computed, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { CompanyService } from './company.service';
+import { BaseFilterComponent, FilterConfig } from '../../../shared/components/base-filter/base-filter.component';
+import { BaseTableComponent } from '../../../shared/components/base-table/base-table.component';
+import { BaseButtonComponent } from '../../../shared/components/base-button/base-button.component';
+import { BaseModalComponent } from '../../../shared/components/base-modal/base-modal.component';
+
+@Component({
+    selector: 'app-customer-company',
+    standalone: true,
+    imports: [
+        CommonModule,
+        BaseFilterComponent,
+        BaseTableComponent,
+        BaseButtonComponent,
+        BaseModalComponent
+    ],
+    templateUrl: './company.component.html',
+    styleUrls: ['./company.component.css']
+})
+export class CompanyComponent implements OnInit {
+    public companyStore = inject(CompanyService);
+
+    activeTab = computed(() => this.companyStore.activeTab());
+    showModal = signal(false);
+
+    tabs = computed(() => {
+        const all = this.companyStore.getAllCompanies();
+        const withAddress = all.filter(c => c.capital_province || c.district || c.commune).length;
+        return [
+            { label: 'ក្រុមហ៊ុនសរុប', value: 'all', count: all.length },
+            { label: 'មានអាសយដ្ឋាន', value: 'withAddress', count: withAddress }
+        ];
+    });
+
+    onTabChange(tab: string) {
+        this.companyStore.activeTab.set(tab);
+    }
+
+    filterConfig: FilterConfig[] = [
+        {
+            key: 'dateRange',
+            type: 'daterange',
+            placeholder: 'ចាប់ពីថ្ងៃ - ដល់ថ្ងៃ',
+        }
+    ];
+
+    columns = [
+        { key: 'id', label: 'ល.រ' },
+        { key: 'name_km', label: 'ឈ្មោះក្រុមហ៊ុនជាភាសាខ្មែរ' },
+        { key: 'name_en', label: 'ឈ្មោះក្រុមហ៊ុនជាភាសាឡាតាំង' },
+        { key: 'phone', label: 'លេខទូរស័ព្ទ' },
+        { key: 'email', label: 'អ៊ីម៉ែល' },
+        { key: 'address', label: 'អាសយដ្ឋាន' },
+    ];
+
+    columnFormatters = {
+        address: (item: any) => this.formatAddress(item) || 'មិនមានទិន្នន័យ',
+    };
+
+    ngOnInit() {
+        this.companyStore.fetchCompanies();
+    }
+
+    onCreate() {
+        this.showModal.set(true);
+    }
+
+    formatAddress(item: any): string {
+        if (!item) return '';
+        const parts = [
+            item.capital_province,
+            item.district,
+            item.commune,
+            item.village,
+            item.street_no,
+            item.house_no
+        ];
+        return parts.filter(Boolean).join(', ');
+    }
+
+    onFilterChange(filters: any) {
+        this.companyStore.filters.set(filters);
+    }
+
+    onSearchChange(search: string) {
+        this.companyStore.search.set(search);
+    }
+
+    onResetFilters() {
+        this.companyStore.resetFilters();
+    }
+}

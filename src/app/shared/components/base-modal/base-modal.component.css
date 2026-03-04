@@ -1,0 +1,5 @@
+.modal-header {
+    border-radius: 0 !important;
+    background-color: var(--background-color);
+    color: var(--primary);
+}

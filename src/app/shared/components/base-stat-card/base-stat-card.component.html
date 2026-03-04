@@ -1,0 +1,32 @@
+<div class="card border-0 shadow-sm h-100 stat-card">
+    <div class="card-body p-2 px-3">
+        <!-- Top: icon + title + info -->
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi stat-icon" [class]="icon()"></i>
+                <span class="stat-title">{{ title() }}</span>
+            </div>
+            <i class="bi bi-info-circle stat-info-icon"></i>
+        </div>
+
+        <!-- Value -->
+        <div class="stat-value mb-0">
+            @if (isLoading()) {
+            <div style="width: 1.5rem; height: 1.5rem;" class="spinner-border spinner-border-sm" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            } @else {
+            <span>{{ value() }}</span>
+            }
+        </div>
+
+        <!-- Trend -->
+        <div class="stat-trend">
+            <span class="trend-badge" [class]="'trend-' + trendDirection()">
+                <i class="bi" [class]="trendDirection() === 'up' ? 'bi-arrow-up-right' : 'bi-arrow-down-right'"></i>
+                {{ trend() }}
+            </span>
+            <span class="trend-label">{{ trendLabel() }}</span>
+        </div>
+    </div>
+</div>

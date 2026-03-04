@@ -1,0 +1,21 @@
+:root {
+    --primary: #003D7C;
+    --secondary: #EF7C00;
+    --white: #FFFFFF;
+    --black: #212121;
+    --background-color: #F8F9FA;
+    --sidebar-bg: #fff;
+    --sidebar-active: #012F5D;
+
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 72px;
+    --border-color: #eee;
+
+    --clr-warning: #EF7C00;
+    --clr-danger: #DC3545;
+    --clr-success: #28A745;
+    --clr-default: #003D7C;
+
+    --text-color: #595959;
+    --border-radius: 8px;
+}

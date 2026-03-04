@@ -1,0 +1,48 @@
+<div class="filter-container">
+    <div class="filter-bar" [class.has-active]="activeFilterCount > 0">
+        <div class="filter-bar-inner">
+            <!-- Tabs (Now in same row) -->
+            <div *ngIf="tabs && tabs.length > 0" class="filter-tabs">
+                <div *ngFor="let tab of tabs" class="filter-tab" [class.active]="activeTab === tab.value"
+                    (click)="selectTab(tab.value)">
+                    <span class="tab-label">{{ tab.label }}</span>
+                    <span *ngIf="tab.count !== undefined" class="tab-badge">{{ tab.count }}</span>
+                </div>
+            </div>
+
+            <!-- Flexible Search -->
+            <div *ngIf="showSearch" class="filter-search-wrapper">
+                <div class="filter-search position-relative">
+                    <app-base-icon-field [placeholder]="placeholder" [ngModel]="search"
+                        (ngModelChange)="onSearchChange($event)">
+                    </app-base-icon-field>
+                    <button *ngIf="search" class="search-clear position-absolute" (click)="clearSearch()"
+                        title="សម្អាត">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Controls Grouped to the Right -->
+            <div class="filter-controls" *ngIf="filters.length > 0 || activeFilterCount > 0">
+                <div class="filter-group" *ngFor="let filter of filters">
+                    <app-base-select-option *ngIf="filter.type === 'select'" [options]="filter.options || []"
+                        [placeholder]="filter.placeholder || ''" [ngModel]="modelValue[filter.key]"
+                        (ngModelChange)="updateFilter(filter.key, $event)">
+                    </app-base-select-option>
+
+                    <app-base-date-range *ngIf="filter.type === 'daterange'"
+                        [placeholder]="filter.placeholder || 'កាលបរិច្ឆេទ'" [ngModel]="modelValue[filter.key]"
+                        (ngModelChange)="updateFilter(filter.key, $event)">
+                    </app-base-date-range>
+                </div>
+
+                <!-- Reset Button -->
+                <button *ngIf="activeFilterCount > 0" class="reset-btn" (click)="resetAll()" title="សម្អាតតម្រង">
+                    <span class="active-count">{{ activeFilterCount }}</span>
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

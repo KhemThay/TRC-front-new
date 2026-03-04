@@ -1,0 +1,27 @@
+<div class="page-fadeInUp">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h3 class="fw-bold mb-0 text-default">គ្រប់គ្រងក្រុមហ៊ុន</h3>
+        <app-base-button (btnClick)="onCreate()" variant="primary" class="py-2">
+            <span class="me-2"><i class="bi bi-plus-square"></i></span>
+            បន្ថែមក្រុមហ៊ុនថ្មី
+        </app-base-button>
+    </div>
+
+    <app-base-filter [filters]="filterConfig" [modelValue]="companyStore.filters()"
+        (modelValueChange)="onFilterChange($event)" [search]="companyStore.search()"
+        (searchChange)="onSearchChange($event)" (reset)="onResetFilters()" [tabs]="tabs()" [activeTab]="activeTab()"
+        (activeTabChange)="onTabChange($event)" placeholder="ស្វែងរកក្រុមហ៊ុន, ទូរស័ព្ទ, អ៊ីម៉ែល...">
+    </app-base-filter>
+
+    <app-base-table [isLoading]="companyStore.isLoading()" [columns]="columns" [items]="companyStore.companies()"
+        [columnFormatters]="columnFormatters">
+    </app-base-table>
+
+    <app-base-modal [(isOpen)]="showModal" title="បន្ថែមក្រុមហ៊ុនថ្មី" size="lg">
+        <div class="p-3 text-center text-muted">ទម្រង់បង្កើតក្រុមហ៊ុននឹងត្រូវដាក់នៅទីនេះ</div>
+        <div footer class="d-flex justify-content-end gap-2 w-100">
+            <app-base-button (btnClick)="showModal.set(false)" variant="outline-primary">បោះបង់</app-base-button>
+            <app-base-button variant="primary">រក្សាទុក</app-base-button>
+        </div>
+    </app-base-modal>
+</div>

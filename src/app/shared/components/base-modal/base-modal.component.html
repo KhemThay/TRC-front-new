@@ -1,0 +1,24 @@
+<div #modalEl class="modal fade" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" [ngClass]="sizeClass">
+    <div class="modal-content border-0 shadow" style="border-radius: var(--border-radius) !important;">
+
+      @if (title()) {
+      <div class="modal-header pe-3">
+        <h5 class="modal-title fw-semibold">{{ title() }}</h5>
+        <button type="button" class="btn-close align-self-center shadow-none" (click)="close()"></button>
+      </div>
+      }
+
+      <div class="modal-body">
+        <ng-content />
+      </div>
+
+      @if (footerContent()) {
+      <div class="modal-footer border-top-0 pt-0">
+        <ng-container *ngTemplateOutlet="footerContent()!" />
+      </div>
+      }
+
+    </div>
+  </div>
+</div>
