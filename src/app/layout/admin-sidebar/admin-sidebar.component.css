@@ -135,8 +135,8 @@
 }
 
 .avatar-circle {
-    width: 38px !important;
-    height: 38px !important;
+    width: 35px !important;
+    height: 35px !important;
     border-radius: 50% !important;
     background: var(--primary-light, #e7f1ff);
     display: flex;

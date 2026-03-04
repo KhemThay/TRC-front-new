@@ -3,7 +3,7 @@ import { RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { BaseModalComponent } from '../../shared/components/base-modal/base-modal.component';
 import { BaseButtonComponent } from '../../shared/components/base-button/base-button.component';
-import { NgClass } from '@angular/common';
+import { NgClass, NgOptimizedImage } from '@angular/common';
 import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
