@@ -5,6 +5,7 @@ import { BaseFilterComponent, FilterConfig } from '../../../shared/components/ba
 import { BaseTableComponent } from '../../../shared/components/base-table/base-table.component';
 import { BaseButtonComponent } from '../../../shared/components/base-button/base-button.component';
 import { BaseModalComponent } from '../../../shared/components/base-modal/base-modal.component';
+import { CompanyFormComponent } from '../application-form/components/company-form/company-form.component';
 
 @Component({
     selector: 'app-customer-company',
@@ -14,7 +15,8 @@ import { BaseModalComponent } from '../../../shared/components/base-modal/base-m
         BaseFilterComponent,
         BaseTableComponent,
         BaseButtonComponent,
-        BaseModalComponent
+        BaseModalComponent,
+        CompanyFormComponent
     ],
     templateUrl: './company.component.html',
     styleUrls: ['./company.component.css']
@@ -24,6 +26,7 @@ export class CompanyComponent implements OnInit {
 
     activeTab = computed(() => this.companyStore.activeTab());
     showModal = signal(false);
+    isSaving = signal(false);
 
     tabs = computed(() => {
         const all = this.companyStore.getAllCompanies();
@@ -108,5 +111,14 @@ export class CompanyComponent implements OnInit {
 
     onResetFilters() {
         this.companyStore.resetFilters();
+    }
+
+    handleSubmit() {
+        this.isSaving.set(true);
+        setTimeout(() => {
+            this.isSaving.set(false);
+            this.showModal.set(false);
+            this.companyStore.fetchCompanies();
+        }, 1000);
     }
 }

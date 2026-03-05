@@ -23,6 +23,8 @@ export class AdminSidebarComponent {
     showProfileModal = signal(false);
     isCollapsed = signal(false);
     isMobileOpen = signal(false);
+    isDark = signal(false);
+    isKhmer = signal(true);
 
     navItems = [
         { label: 'ទំព័រដើម', icon: 'bi-grid-1x2', route: '/admin-dashboard', exact: true },
@@ -48,5 +50,13 @@ export class AdminSidebarComponent {
 
     closeMobile(): void {
         this.isMobileOpen.set(false);
+    }
+
+    toggleTheme(): void {
+        this.isDark.update(v => !v);
+    }
+
+    toggleLanguage(): void {
+        this.isKhmer.update(v => !v);
     }
 }

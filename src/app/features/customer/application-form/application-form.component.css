@@ -36,17 +36,18 @@
     color: white;
 }
 
-.step-line {
+.stepper-step:not(:last-child)::after {
+    content: '';
     position: absolute;
     top: 18px;
-    left: 50%;
-    width: 100%;
+    left: calc(50% + 18px);
+    width: calc(100% - 36px);
     height: 2px;
     background-color: #dee2e6;
     z-index: 0;
 }
 
-.stepper-step.completed .step-line {
+.stepper-step.completed:not(:last-child)::after {
     background-color: var(--primary) !important;
 }
 

@@ -5,6 +5,7 @@ import { BaseFilterComponent, FilterConfig } from '../../../shared/components/ba
 import { BaseTableComponent } from '../../../shared/components/base-table/base-table.component';
 import { BaseButtonComponent } from '../../../shared/components/base-button/base-button.component';
 import { BaseModalComponent } from '../../../shared/components/base-modal/base-modal.component';
+import { ApplicantFormComponent } from '../application-form/components/applicant-form/applicant-form.component';
 
 @Component({
     selector: 'app-customer-employee',
@@ -14,7 +15,8 @@ import { BaseModalComponent } from '../../../shared/components/base-modal/base-m
         BaseFilterComponent,
         BaseTableComponent,
         BaseButtonComponent,
-        BaseModalComponent
+        BaseModalComponent,
+        ApplicantFormComponent
     ],
     templateUrl: './employee.component.html',
     styleUrls: ['./employee.component.css']

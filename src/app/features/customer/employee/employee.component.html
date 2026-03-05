@@ -1,6 +1,8 @@
 <div class="page-fadeInUp">
     <div class="d-flex align-items-center justify-content-between mb-4">
-        <h3 class="fw-bold mb-0 text-default">គ្រប់គ្រងបុគ្គលិកក្រុមហ៊ុន</h3>
+        <h3 class="fw-bold mb-0 text-default">
+            គ្រប់គ្រងបុគ្គលិកក្រុមហ៊ុន
+        </h3>
         <app-base-button (btnClick)="onCreate()" variant="primary" class="py-2">
             <span class="me-2"><i class="bi bi-plus-square"></i></span>
             បន្ថែមបុគ្គលិកថ្មី
@@ -18,7 +20,7 @@
     </app-base-table>
 
     <app-base-modal [(isOpen)]="showModal" title="បន្ថែមបុគ្គលិកថ្មី" size="lg">
-        <div class="p-3 text-center text-muted">ទម្រង់បង្កើតបុគ្គលិកនឹងត្រូវដាក់នៅទីនេះ</div>
+        <app-applicant-form [isSelection]="false"></app-applicant-form>
 
         <ng-template #footer>
             <div class="d-flex justify-content-end gap-2 w-100">

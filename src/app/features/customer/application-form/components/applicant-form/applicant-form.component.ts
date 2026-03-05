@@ -10,11 +10,11 @@ import { BaseSelectOptionComponent } from '../../../../../shared/components/base
     imports: [CommonModule, FormsModule, BaseInputComponent, BaseSelectOptionComponent],
     template: `
     <div>
-        <div *ngIf="isSelection">
+        <div class="mb-3" *ngIf="isSelection">
             <app-base-select-option label="ព័ត៌មានរបស់អ្នកស្នើសុំ :" [(ngModel)]="applicant" [options]="applicantOptions"></app-base-select-option>
         </div>
         
-        <div *ngIf="applicant === '2' || !isSelection" class="card p-3 mt-3 shadow-none border">
+        <div *ngIf="applicant === '2' || !isSelection" class="card p-3 shadow-none border">
             <div class="row g-3">
                 <div class="col-md-6">
                     <app-base-input placeholder="ឈ្មោះជាភាសាខ្មែរ" label="នាមត្រកូល (ខ្មែរ)"></app-base-input>

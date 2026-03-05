@@ -56,7 +56,7 @@
             <!-- Stepper Header -->
             <div class="stepper-header mb-4 px-2">
                 <div class="stepper-track d-flex justify-content-center">
-                    <div *ngFor="let step of currentSteps; let idx = index"
+                    <div *ngFor="let step of currentSteps; let idx = index; let last = last"
                         class="stepper-step flex-fill d-flex flex-column align-items-center"
                         [class.active]="currentStep() === idx" [class.completed]="currentStep() > idx">
                         <div class="step-indicator position-relative z-1 mb-2">
@@ -72,7 +72,7 @@
             </div>
 
             <!-- Step Content -->
-            <div class="step-content py-3 border-top mt-2" style="min-height: 200px;">
+            <div class="step-content pt-3 border-top mt-2" style="min-height: 200px;">
                 <!-- Import Permit Flow (ID 1) -->
                 <ng-container *ngIf="selectedServiceId() === 1">
                     <app-general-form *ngIf="currentStep() === 0"></app-general-form>
@@ -94,7 +94,7 @@
 
         <!-- Footer projected into modal-footer -->
         <ng-template #footer>
-            <div class="d-flex pt-3 w-100 gap-2">
+            <div class="d-flex w-100 gap-2">
                 <app-base-button *ngIf="currentStep() > 0" variant="outline-primary" (btnClick)="prevStep()">
                     <i class="bi bi-arrow-left me-1"></i> ថយក្រោយ
                 </app-base-button>
