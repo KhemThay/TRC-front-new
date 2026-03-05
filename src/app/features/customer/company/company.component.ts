@@ -27,6 +27,8 @@ export class CompanyComponent implements OnInit {
     activeTab = computed(() => this.companyStore.activeTab());
     showModal = signal(false);
     isSaving = signal(false);
+    editingItem = signal<any>(null);
+    modalTitle = signal('បន្ថែមក្រុមហ៊ុនថ្មី');
 
     tabs = computed(() => {
         const all = this.companyStore.getAllCompanies();
@@ -67,6 +69,8 @@ export class CompanyComponent implements OnInit {
     }
 
     onCreate() {
+        this.editingItem.set(null);
+        this.modalTitle.set('បន្ថែមក្រុមហ៊ុនថ្មី');
         this.showModal.set(true);
     }
 
@@ -75,7 +79,9 @@ export class CompanyComponent implements OnInit {
             label: 'កែប្រែ',
             icon: 'bi bi-pencil-square',
             onClick: () => {
-                console.log('Edit company:', item);
+                this.editingItem.set(item);
+                this.modalTitle.set('កែប្រែក្រុមហ៊ុន');
+                this.showModal.set(true);
             }
         },
         {

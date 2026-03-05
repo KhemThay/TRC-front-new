@@ -268,7 +268,7 @@ export class CustomerDashboardComponent implements OnInit {
                     y: {
                         beginAtZero: true,
                         grid: {
-                            color: 'rgba(0,0,0,0.03)',
+                            color: 'rgba(0,0,0,0.08)',
                             drawTicks: false,
                             display: true
                         },

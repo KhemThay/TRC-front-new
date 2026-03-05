@@ -24,11 +24,11 @@
                         <div class="d-flex justify-content-between gap-2" dir="ltr">
                             @for (idx of otpIndices; track idx) {
                             <input #otpInput type="text" inputmode="numeric" maxlength="1"
-                                class="form-control text-center text-default fw-bold fs-3 border-1"
+                                class="form-control text-center fw-bold border-1"
                                 [ngClass]="{ 'is-invalid border-danger': errors.otp() }"
-                                style="width: 3.5rem; height: 4rem; border-radius: 12px;" [value]="otpDigits()[idx]"
-                                (input)="onInput($event, idx)" (keydown)="onKeydown($event, idx)"
-                                (paste)="onPaste($event)" />
+                                style="width: 3.5rem; height: 4rem; border-radius: 12px; color: #212121; font-size: 1.5rem !important;"
+                                [value]="otpDigits()[idx]" (input)="onInput($event, idx)"
+                                (keydown)="onKeydown($event, idx)" (paste)="onPaste($event)" />
                             }
                         </div>
                         @if (errors.otp()) {
@@ -64,7 +64,7 @@
         <!-- Right Side: Blue Panel -->
         <div class="d-none d-lg-flex col-lg-6">
             <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-center p-5 text-white position-relative shadow-lg"
-                style="background-color: #004b93; background-image: url('/assets/images/login-image.png'); background-size: cover; background-position: center; overflow: hidden;">
+                style="background-color: #004b93; background-image: url('/assets/images/login-image.svg'); background-size: cover; background-position: center; overflow: hidden;">
                 <!-- Dark Overlay to make text readable, in case the image is complex -->
                 <div class="position-absolute top-0 start-0 w-100 h-100 z-0"
                     style="background-color: rgba(0, 75, 147, 0.4);"></div>

@@ -1,0 +1,50 @@
+<div class="page-fadeInUp">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
+        <h3 class="fw-bold mb-0 text-default">ពិនិត្យពាក្យស្នើសុំសម្រាប់ប្រធាន ន.ទ.ក</h3>
+
+        <!-- Service Selection Dropdown -->
+        <div class="d-flex align-items-center gap-2" style="min-width: 280px;">
+            <div class="flex-grow-1">
+                <app-base-select-option [options]="formattedServiceOptions()" [ngModel]="selectedServiceId()"
+                    (ngModelChange)="onServiceChange($event)" placeholder="ជ្រើសរើសប្រភេទសេវា">
+                </app-base-select-option>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-lg-3">
+            <app-base-stat-card title="ពាក្យស្នើសុំសរុប (តាមសេវា)" [value]="appStore.statValues().total"
+                icon="bi-file-earmark-text" variant="primary" [isLoading]="appStore.isLoading()">
+            </app-base-stat-card>
+        </div>
+        <div class="col-6 col-lg-3">
+            <app-base-stat-card title="កំពុងត្រួតពិនិត្យ" [value]="appStore.statValues().pending"
+                icon="bi-hourglass-split" variant="warning" [isLoading]="appStore.isLoading()">
+            </app-base-stat-card>
+        </div>
+        <div class="col-6 col-lg-3">
+            <app-base-stat-card title="បានអនុម័ត" [value]="appStore.statValues().approved" icon="bi-check-circle"
+                variant="success" [isLoading]="appStore.isLoading()">
+            </app-base-stat-card>
+        </div>
+        <div class="col-6 col-lg-3">
+            <app-base-stat-card title="បដិសេធ" [value]="appStore.statValues().rejected" icon="bi-x-circle"
+                variant="danger" [isLoading]="appStore.isLoading()">
+            </app-base-stat-card>
+        </div>
+    </div>
+
+    <!-- Filter -->
+    <app-base-filter [filters]="filterConfig()" [modelValue]="appStore.filters()"
+        (modelValueChange)="onFilterChange($event)" [search]="appStore.search()" (searchChange)="onSearchChange($event)"
+        (reset)="onResetFilters()" placeholder="ស្វែងរកលេខសំគាល់, ឈ្មោះក្រុមហ៊ុន...">
+    </app-base-filter>
+
+    <!-- Table -->
+    <app-base-table [isLoading]="appStore.isLoading()" [columns]="columns" [items]="appStore.applicationForms()"
+        [columnFormatters]="columnFormatters" [customRenderers]="customRenderers" [extraActions]="getAppFormActions">
+    </app-base-table>
+</div>

@@ -53,8 +53,8 @@ export class BaseModalComponent implements OnDestroy {
             const el = this.modalEl()?.nativeElement;
             if (el) {
                 this.modalInstance = new bootstrap.Modal(el, {
-                    backdrop: true,
-                    keyboard: true,
+                    backdrop: 'static',
+                    keyboard: false,
                     focus: false,
                 });
 

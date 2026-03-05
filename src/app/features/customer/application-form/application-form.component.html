@@ -1,7 +1,7 @@
 <div class="page-fadeInUp">
     <!-- Header -->
     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
-        <h3 class="fw-bold mb-0 text-default">ពាក្យស្នើសុំ</h3>
+        <h3 class="fw-bold mb-0 text-default">ទម្រង់បែបបទក្នុងការស្នើសុំ</h3>
         <div class="d-flex align-items-center gap-2">
             <div class="flex-grow-1">
                 <app-base-select-option [options]="formattedServiceOptions()" [ngModel]="selectedServiceId()"
@@ -47,7 +47,7 @@
 
     <!-- Table -->
     <app-base-table [isLoading]="appStore.isLoading()" [columns]="columns" [items]="appStore.applicationForms()"
-        [columnFormatters]="columnFormatters" [extraActions]="getAppFormActions">
+        [columnFormatters]="columnFormatters" [customRenderers]="customRenderers" [extraActions]="getAppFormActions">
     </app-base-table>
 
     <!-- Multi-step Modal -->

@@ -41,7 +41,20 @@ export const routes: Routes = [
                         './features/shared/role-based-application-forms/role-based-application-forms.component'
                     ).then((m) => m.RoleBasedApplicationFormsComponent),
             },
-            // TODO: Add invoice-statement and exchange-rate routes once migrated
+            {
+                path: 'invoice-statement',
+                loadComponent: () =>
+                    import('./features/admin/invoice-statement/invoice-statement.component').then(
+                        (m) => m.InvoiceStatementComponent
+                    ),
+            },
+            {
+                path: 'exchange-rate',
+                loadComponent: () =>
+                    import('./features/admin/exchange-rate/exchange-rate.component').then(
+                        (m) => m.ExchangeRateComponent
+                    ),
+            },
         ],
     },
     {

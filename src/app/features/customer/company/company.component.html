@@ -19,8 +19,8 @@
         [columnFormatters]="columnFormatters" [extraActions]="getCompanyActions">
     </app-base-table>
 
-    <app-base-modal [(isOpen)]="showModal" title="បន្ថែមក្រុមហ៊ុនថ្មី" size="lg">
-        <app-company-form [isSelection]="false"></app-company-form>
+    <app-base-modal [(isOpen)]="showModal" [title]="modalTitle()" size="lg">
+        <app-company-form [isSelection]="false" [formData]="editingItem()"></app-company-form>
 
         <ng-template #footer>
             <div class="d-flex justify-content-end gap-2 w-100">

@@ -19,8 +19,8 @@
         [extraActions]="getEmployeeActions">
     </app-base-table>
 
-    <app-base-modal [(isOpen)]="showModal" title="បន្ថែមបុគ្គលិកថ្មី" size="lg">
-        <app-applicant-form [isSelection]="false"></app-applicant-form>
+    <app-base-modal [(isOpen)]="showModal" [title]="modalTitle()" size="lg">
+        <app-applicant-form [isSelection]="false" [formData]="editingItem()"></app-applicant-form>
 
         <ng-template #footer>
             <div class="d-flex justify-content-end gap-2 w-100">

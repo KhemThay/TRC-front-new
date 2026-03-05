@@ -37,10 +37,6 @@ body {
     white-space: normal;
 }
 
-/* table td:nth-last-child(2) {
-    width: 100%;
-} */
-
 .btn-primary {
     background-color: var(--primary) !important;
     border: none !important;
@@ -122,8 +118,6 @@ body {
     }
 }
 
-
-
 .p-select-list {
     background: var(--white) !important;
     padding: 0.3rem !important;
@@ -169,4 +163,42 @@ body {
 
 .p-inputtext {
     box-shadow: none !important;
+}
+
+/* -- Custom Scrollbar -- */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* AG Grid Scrollbar Refinement */
+.ag-body-viewport::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.ag-body-viewport::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ag-body-viewport::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.ag-body-viewport::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
 }

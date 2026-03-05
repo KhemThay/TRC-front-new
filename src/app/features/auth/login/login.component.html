@@ -21,7 +21,7 @@
                             <input type="text" pInputText [value]="username()" (input)="onUsernameInput($event)"
                                 (blur)="onUsernameBlur()" placeholder="បញ្ចូលឈ្មោះគណនី"
                                 [class]="'w-100' + (errors.username() ? ' ng-invalid ng-dirty' : '')"
-                                style="height: 44px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.875rem; background-color: var(--white) !important; color: var(--text-color);" />
+                                style="height: 44px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.875rem; background-color: var(--white) !important; color: #212121;" />
                         </p-iconfield>
                         @if (errors.username()) {
                         <div class="text-danger mt-1 small">{{ errors.username() }}</div>
@@ -40,7 +40,7 @@
                                     (input)="onPasswordInput($event)" (blur)="onPasswordBlur()"
                                     placeholder="បញ្ចូលលេខសម្ងាត់"
                                     [class]="'w-100' + (errors.password() ? ' ng-invalid ng-dirty' : '')"
-                                    style="height: 44px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.875rem; background-color: var(--white) !important; color: var(--text-color); padding-right: 2.5rem;" />
+                                    style="height: 44px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.875rem; background-color: var(--white) !important; color: #212121; padding-right: 2.5rem;" />
                             </p-iconfield>
                             <button type="button"
                                 class="btn btn-link position-absolute end-0 top-50 translate-middle-y text-muted pe-3 border-0 shadow-none"
@@ -73,7 +73,7 @@
         <!-- Right Side: Blue Panel -->
         <div class="d-none d-lg-flex col-lg-6">
             <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-center p-5 text-white position-relative shadow-lg"
-                style="background-color: #004b93; background-image: url('/assets/images/login-image.png'); background-size: cover; background-position: center; overflow: hidden;">
+                style="background-color: #004b93; background-image: url('/assets/images/login-image.svg'); background-size: cover; background-position: center; overflow: hidden;">
                 <div class="position-absolute top-0 start-0 w-100 h-100 z-0"
                     style="background-color: rgba(0, 75, 147, 0.4);"></div>
 

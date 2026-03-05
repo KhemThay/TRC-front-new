@@ -27,6 +27,8 @@ export class EmployeeComponent implements OnInit {
     activeTab = computed(() => this.employeeStore.activeTab());
     showModal = signal(false);
     isSaving = signal(false);
+    editingItem = signal<any>(null);
+    modalTitle = signal('បន្ថែមបុគ្គលិកថ្មី');
 
     tabs = computed(() => {
         const all = this.employeeStore.getAllEmployees();
@@ -68,6 +70,8 @@ export class EmployeeComponent implements OnInit {
     }
 
     onCreate() {
+        this.editingItem.set(null);
+        this.modalTitle.set('បន្ថែមបុគ្គលិកថ្មី');
         this.showModal.set(true);
     }
 
@@ -76,7 +80,9 @@ export class EmployeeComponent implements OnInit {
             label: 'កែប្រែ',
             icon: 'bi bi-pencil-square',
             onClick: () => {
-                console.log('Edit employee:', item);
+                this.editingItem.set(item);
+                this.modalTitle.set('កែប្រែបុគ្គលិក');
+                this.showModal.set(true);
             }
         },
         {

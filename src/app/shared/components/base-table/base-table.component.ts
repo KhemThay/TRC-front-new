@@ -51,12 +51,13 @@ export class BaseTableComponent implements OnChanges {
   @Input() isLoading: boolean = false;
   @Input() isAction: boolean = true;
   @Input() columnFormatters: any = {};
+  @Input() customRenderers: { [key: string]: any } = {};
   @Input() extraActions: ((item: any) => any[]) | null = null;
 
   agColumns: ColDef[] = [];
 
   ngOnChanges(changes: SimpleChanges) {
-    if (changes['columns'] || changes['columnFormatters'] || changes['extraActions'] || changes['isAction']) {
+    if (changes['columns'] || changes['columnFormatters'] || changes['customRenderers'] || changes['extraActions'] || changes['isAction']) {
       this.agColumns = this.columns.map((col, index) => {
         const isFirst = index === 0;
         return {
@@ -67,12 +68,16 @@ export class BaseTableComponent implements OnChanges {
           flex: isFirst ? 0 : 1,
           autoHeight: false,
           wrapText: false,
+          cellStyle: {
+            lineHeight: '52px'
+          },
           valueFormatter: (params: any) => {
             if (this.columnFormatters[col.key]) {
               return this.columnFormatters[col.key](params.data);
             }
             return params.value;
-          }
+          },
+          cellRenderer: this.customRenderers[col.key] ? this.customRenderers[col.key] : undefined
         };
       });
 
