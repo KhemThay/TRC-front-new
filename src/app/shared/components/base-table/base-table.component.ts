@@ -2,6 +2,7 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AgGridAngular } from 'ag-grid-angular';
 import { ColDef, ModuleRegistry, AllCommunityModule, themeQuartz } from 'ag-grid-community';
+import { ActionCellRendererComponent } from '../action-cell-renderer/action-cell-renderer.component';
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 @Component({
@@ -48,13 +49,14 @@ export class BaseTableComponent implements OnChanges {
   @Input() items: any[] = [];
   @Input() columns: { key: string, label: string }[] = [];
   @Input() isLoading: boolean = false;
+  @Input() isAction: boolean = true;
   @Input() columnFormatters: any = {};
-  @Input() extraActions: (item: any) => any[] = () => [];
+  @Input() extraActions: ((item: any) => any[]) | null = null;
 
   agColumns: ColDef[] = [];
 
   ngOnChanges(changes: SimpleChanges) {
-    if (changes['columns'] || changes['columnFormatters']) {
+    if (changes['columns'] || changes['columnFormatters'] || changes['extraActions'] || changes['isAction']) {
       this.agColumns = this.columns.map((col, index) => {
         const isFirst = index === 0;
         return {
@@ -65,7 +67,7 @@ export class BaseTableComponent implements OnChanges {
           flex: isFirst ? 0 : 1,
           autoHeight: false,
           wrapText: false,
-          valueFormatter: (params) => {
+          valueFormatter: (params: any) => {
             if (this.columnFormatters[col.key]) {
               return this.columnFormatters[col.key](params.data);
             }
@@ -74,8 +76,22 @@ export class BaseTableComponent implements OnChanges {
         };
       });
 
-      // Optional: if extraActions exist, we can add a column for them but AG Grid handles actions via cellRenderer.
-      // For simplicity matching the prompt, we keep the default structure and can expand cellRenderer if actions are needed.
+      // Add action column when isAction is true and extraActions is provided
+      if (this.isAction && this.extraActions) {
+        this.agColumns.push({
+          headerName: 'សកម្មភាព',
+          field: '__actions',
+          width: 110,
+          maxWidth: 110,
+          minWidth: 110,
+          sortable: false,
+          flex: 0,
+          cellRenderer: ActionCellRendererComponent,
+          cellRendererParams: {
+            extraActions: this.extraActions,
+          },
+        } as ColDef);
+      }
     }
   }
 }

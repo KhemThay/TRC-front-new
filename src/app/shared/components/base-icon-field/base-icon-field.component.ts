@@ -25,7 +25,7 @@ import { InputTextModule } from 'primeng/inputtext';
             [(ngModel)]="value" 
             (ngModelChange)="onInputChange($event)"
             [placeholder]="placeholder" 
-            style="width: 100%; height: 40px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.875rem; background-color: var(--white) !important; color: var(--text-color);" 
+            style="width: 100%; height: 40px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.875rem; background-color: var(--white) !important; color: #212529;" 
         />
     </p-iconfield>
   `,
@@ -42,7 +42,10 @@ import { InputTextModule } from 'primeng/inputtext';
         box-shadow: none !important;
     }
     :host ::ng-deep .base-icon-field .p-inputicon {
-        color: var(--gray-400, #adb5bd);
+        color: #adb5bd;
+    }
+    :host ::ng-deep .base-icon-field input::placeholder {
+        color: #adb5bd;
     }
   `]
 })

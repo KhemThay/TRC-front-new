@@ -75,6 +75,12 @@ body {
     border-color: var(--border-color) !important;
     box-shadow: none !important;
     border-radius: var(--border-radius) !important;
+    font-size: 0.875rem !important;
+    color: #212529 !important;
+}
+
+.form-control::placeholder {
+    color: #adb5bd !important;
 }
 
 .form-control:focus {

@@ -47,7 +47,7 @@
 
     <!-- Table -->
     <app-base-table [isLoading]="appStore.isLoading()" [columns]="columns" [items]="appStore.applicationForms()"
-        [columnFormatters]="columnFormatters">
+        [columnFormatters]="columnFormatters" [extraActions]="getAppFormActions">
     </app-base-table>
 
     <!-- Multi-step Modal -->

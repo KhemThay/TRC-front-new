@@ -67,6 +67,24 @@ export class CompanyComponent implements OnInit {
         this.showModal.set(true);
     }
 
+    getCompanyActions = (item: any) => [
+        {
+            label: 'កែប្រែ',
+            icon: 'bi bi-pencil-square',
+            onClick: () => {
+                console.log('Edit company:', item);
+            }
+        },
+        {
+            label: 'លុប',
+            icon: 'bi bi-trash',
+            danger: true,
+            onClick: () => {
+                console.log('Delete company:', item);
+            }
+        }
+    ];
+
     formatAddress(item: any): string {
         if (!item) return '';
         const parts = [

@@ -69,6 +69,24 @@ export class EmployeeComponent implements OnInit {
         this.showModal.set(true);
     }
 
+    getEmployeeActions = (item: any) => [
+        {
+            label: 'កែប្រែ',
+            icon: 'bi bi-pencil-square',
+            onClick: () => {
+                console.log('Edit employee:', item);
+            }
+        },
+        {
+            label: 'លុប',
+            icon: 'bi bi-trash',
+            danger: true,
+            onClick: () => {
+                console.log('Delete employee:', item);
+            }
+        }
+    ];
+
     handleSubmit() {
         this.isSaving.set(true);
         setTimeout(() => {

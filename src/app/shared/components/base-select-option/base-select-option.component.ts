@@ -151,6 +151,12 @@ import { OverlayModule } from '@angular/cdk/overlay';
       word-break: normal;
       overflow-wrap: break-word;
     }
+    .selected-label-text {
+      color: #212529;
+    }
+    .selected-label-text.text-muted {
+      color: var(--gray-500, #adb5bd) !important;
+    }
     .hidden-input {
       opacity: 0;
       cursor: inherit;

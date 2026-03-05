@@ -48,27 +48,27 @@ export class ApplicationFormComponent implements OnInit {
 
     // Workflow definitions
     importSteps = [
-        { label: 'ព័ត៌មានទូទៅ' },
-        { label: 'ព័ត៌មានអ្នកស្នើសុំ' },
-        { label: 'ព័ត៌មានក្រុមហ៊ុន' },
-        { label: 'ព័ត៌មានអ្នកនាំចេញ' },
-        { label: 'ឯកសារតម្រូវ' },
-        { label: 'ឯកសារភ្ជាប់' }
+        { label: '\u1796\u17D0\u178F\u17CC\u1798\u17B6\u1793\u1791\u17BC\u1791\u17C5' },
+        { label: '\u1796\u17D0\u178F\u17CC\u1798\u17B6\u1793\u17A2\u17D2\u1793\u1780\u179F\u17D2\u1793\u17BE\u179F\u17BB\u17C6' },
+        { label: '\u1796\u17D0\u178F\u17CC\u1798\u17B6\u1793\u1780\u17D2\u179A\u17BB\u1798\u17A0\u17CA\u17BB\u1793' },
+        { label: '\u1796\u17D0\u178F\u17CC\u1798\u17B6\u1793\u17A2\u17D2\u1793\u1780\u1793\u17B6\u17C6\u1785\u17BE\u1789' },
+        { label: '\u17AF\u1780\u179F\u17B6\u179A\u178F\u1798\u17D2\u179A\u17BC\u179C' },
+        { label: '\u17AF\u1780\u179F\u17B6\u179A\u1797\u17D2\u1787\u17B6\u1794\u17CB' }
     ];
 
     certificateSteps = [
-        { label: 'ព័ត៌មានអ្នកស្នើសុំ' },
-        { label: 'ព័ត៌មានក្រុមហ៊ុន' },
-        { label: 'ឯកសារភ្ជាប់' }
+        { label: '\u1796\u17D0\u178F\u17CC\u1798\u17B6\u1793\u17A2\u17D2\u1793\u1780\u179F\u17D2\u1793\u17BE\u179F\u17BB\u17C6' },
+        { label: '\u1796\u17D0\u178F\u17CC\u1798\u17B6\u1793\u1780\u17D2\u179A\u17BB\u1798\u17A0\u17CA\u17BB\u1793' },
+        { label: '\u17AF\u1780\u179F\u17B6\u179A\u1797\u17D2\u1787\u17B6\u1794\u17CB' }
     ];
 
     selectedServiceId = signal<number | null>(null);
 
     statusOptions = [
-        { value: '', text: 'ស្ថានភាពទាំងអស់' },
-        { value: 'Pending', text: 'កំពុងត្រួតពិនិត្យ' },
-        { value: 'Approved', text: 'បានអនុម័ត' },
-        { value: 'Rejected', text: 'បដិសេធ' },
+        { value: '', text: '\u179F\u17D2\u1790\u17B6\u1793\u1797\u17B6\u1796\u1791\u17B6\u17C6\u1784\u17A2\u179F\u17CB' },
+        { value: 'Pending', text: '\u1780\u17C6\u1796\u17BB\u1784\u178F\u17D2\u179A\u17BD\u178F\u1796\u17B7\u1793\u17B7\u178F\u17D2\u1799' },
+        { value: 'Approved', text: '\u1794\u17B6\u1793\u17A2\u1793\u17BB\u1798\u17D0\u178F' },
+        { value: 'Rejected', text: '\u1794\u178C\u17B7\u179F\u17C1\u1792' },
     ];
 
     onServiceChange(serviceId: any) {
@@ -82,7 +82,7 @@ export class ApplicationFormComponent implements OnInit {
 
     get selectedServiceName() {
         const service = this.appStore.services().find(s => s.id === this.selectedServiceId());
-        return service?.name_km || 'ស្នើសុំទម្រង់បែបបទ';
+        return service?.name_km || '\u179F\u17D2\u1793\u17BE\u179F\u17BB\u17C6\u1791\u1798\u17D2\u179A\u1784\u17CB\u1794\u17C2\u1794\u1794\u1791';
     }
 
     formattedServiceOptions = computed(() => {
@@ -93,26 +93,26 @@ export class ApplicationFormComponent implements OnInit {
         {
             key: 'status',
             type: 'select',
-            placeholder: 'ស្ថានភាពទាំងអស់',
+            placeholder: '\u179F\u17D2\u1790\u17B6\u1793\u1797\u17B6\u1796\u1791\u17B6\u17C6\u1784\u17A2\u179F\u17CB',
             options: this.statusOptions,
         },
         {
             key: 'dateRange',
             type: 'daterange',
-            placeholder: 'ចាប់ពីថ្ងៃ - ដល់ថ្ងៃ',
+            placeholder: '\u1785\u17B6\u1794\u17CB\u1796\u17B8\u1790\u17D2\u1784\u17C3 - \u178A\u179B\u17CB\u1790\u17D2\u1784\u17C3',
         },
     ]);
 
     columns = [
-        { key: 'id', label: 'ល.រ' },
-        { key: 'application_id', label: 'លេខសម្គាល់ពាក្រស្នើសុំ' },
-        { key: 'nameOfApplicant', label: 'ឈ្មោះអ្នកស្នើសុំ' },
-        { key: 'companyName', label: 'ក្រុមហ៊ិនអតិថិជន' },
-        { key: 'subject', label: 'ប្រធានបទ' },
-        { key: 'request_date', label: 'កាលបរិច្ឆេទស្នើសុំ' },
-        { key: 'current_status', label: 'ស្ថានភាពបច្ចុប្បន្ន' },
-        { key: 'comment', label: 'មតិយោបល់' },
-        { key: 'duty', label: 'ស្ថានភាពអនុម័ត' },
+        { key: 'id', label: '\u179B.\u179A' },
+        { key: 'application_id', label: '\u179B\u17C1\u1781\u179F\u1798\u17D2\u1782\u17B6\u179B\u17CB\u1796\u17B6\u1780\u17D2\u179A\u179F\u17D2\u1793\u17BE\u179F\u17BB\u17C6' },
+        { key: 'nameOfApplicant', label: '\u1788\u17D2\u1798\u17C4\u17C7\u17A2\u17D2\u1793\u1780\u179F\u17D2\u1793\u17BE\u179F\u17BB\u17C6' },
+        { key: 'companyName', label: '\u1780\u17D2\u179A\u17BB\u1798\u17A0\u17CA\u17B7\u1793\u17A2\u178F\u17B7\u1790\u17B7\u1787\u1793' },
+        { key: 'subject', label: '\u1794\u17D2\u179A\u1792\u17B6\u1793\u1794\u1791' },
+        { key: 'request_date', label: '\u1780\u17B6\u179B\u1794\u179A\u17B7\u1785\u17D2\u1786\u17C1\u1791\u179F\u17D2\u1793\u17BE\u179F\u17BB\u17C6' },
+        { key: 'current_status', label: '\u179F\u17D2\u1790\u17B6\u1793\u1797\u17B6\u1796\u1794\u1785\u17D2\u1785\u17BB\u1794\u17D2\u1794\u1793\u17D2\u1793' },
+        { key: 'comment', label: '\u1798\u178F\u17B7\u1799\u17C4\u1794\u179B\u17CB' },
+        { key: 'duty', label: '\u179F\u17D2\u1790\u17B6\u1793\u1797\u17B6\u1796\u17A2\u1793\u17BB\u1798\u17D0\u178F' },
     ];
 
     columnFormatters = {
@@ -131,6 +131,115 @@ export class ApplicationFormComponent implements OnInit {
             }
         });
     }
+
+    getAppFormActions = (item: any) => {
+        if (this.selectedServiceId() === 1) {
+            return [
+                {
+                    label: 'View Application',
+                    icon: 'bi bi-eye',
+                    onClick: () => {
+                        console.log('View application:', item);
+                    }
+                },
+                {
+                    label: 'Application Certificate Payment',
+                    icon: 'bi bi-credit-card',
+                    onClick: () => {
+                        console.log('Application certificate payment:', item);
+                    }
+                },
+                {
+                    label: 'Certificate Payment Invoice',
+                    icon: 'bi bi-receipt',
+                    onClick: () => {
+                        console.log('Certificate payment invoice:', item);
+                    }
+                },
+                {
+                    label: 'Certificate Payment Receipt',
+                    icon: 'bi bi-receipt-cutoff',
+                    onClick: () => {
+                        console.log('Certificate payment receipt:', item);
+                    }
+                },
+                {
+                    label: 'Download Permits',
+                    icon: 'bi bi-download',
+                    onClick: () => {
+                        console.log('Download permits:', item);
+                    }
+                },
+                {
+                    label: 'Check Status',
+                    icon: 'bi bi-clock-history',
+                    onClick: () => {
+                        console.log('Check status:', item);
+                    }
+                }
+            ];
+        }
+
+        // Service option 2 (and other services)
+        return [
+            {
+                label: 'View Application',
+                icon: 'bi bi-eye',
+                onClick: () => {
+                    console.log('View application:', item);
+                }
+            },
+            {
+                label: 'Certificate Payment Invoice',
+                icon: 'bi bi-receipt',
+                onClick: () => {
+                    console.log('Certificate payment invoice:', item);
+                }
+            },
+            {
+                label: 'Application Request Payment',
+                icon: 'bi bi-wallet2',
+                onClick: () => {
+                    console.log('Application request payment:', item);
+                }
+            },
+            {
+                label: 'Application Certificate Payment',
+                icon: 'bi bi-credit-card',
+                onClick: () => {
+                    console.log('Application certificate payment:', item);
+                }
+            },
+            {
+                label: 'Form Payment Receipt',
+                icon: 'bi bi-file-earmark-text',
+                onClick: () => {
+                    console.log('Form payment receipt:', item);
+                }
+            },
+            {
+                label: 'Certificate Payment Receipt',
+                icon: 'bi bi-receipt-cutoff',
+                onClick: () => {
+                    console.log('Certificate payment receipt:', item);
+                }
+            },
+            {
+                label: 'Download Certificate',
+                icon: 'bi bi-download',
+                onClick: () => {
+                    console.log('Download certificate:', item);
+                }
+            },
+            {
+                label: 'Check Status',
+                icon: 'bi bi-clock-history',
+                onClick: () => {
+                    console.log('Check status:', item);
+                }
+            }
+        ];
+    };
 
     onFilterChange(filters: any) {
         this.appStore.filters.set({ ...filters, serviceId: this.selectedServiceId() });

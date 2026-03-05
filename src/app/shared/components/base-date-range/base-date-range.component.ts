@@ -30,7 +30,7 @@ import flatpickr from 'flatpickr';
       height: 40px;
       font-size: 0.875rem;
       background-color: var(--white) !important;
-      color: var(--text-color);
+      color: #212529;
       transition: border-color 0.2s;
       width: 100%;
     }
@@ -40,7 +40,7 @@ import flatpickr from 'flatpickr';
       outline: none;
     }
     .date-input::placeholder {
-      color: var(--gray-400, #adb5bd);
+      color: #adb5bd;
     }
   `]
 })

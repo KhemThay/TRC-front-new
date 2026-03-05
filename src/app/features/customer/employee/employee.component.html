@@ -13,7 +13,8 @@
         (activeTabChange)="onTabChange($event)" placeholder="ស្វែងរកបុគ្គលិក, មុខតំណែង, ទូរស័ព្ទ...">
     </app-base-filter>
 
-    <app-base-table [isLoading]="employeeStore.isLoading()" [columns]="columns" [items]="employeeStore.employees()">
+    <app-base-table [isLoading]="employeeStore.isLoading()" [columns]="columns" [items]="employeeStore.employees()"
+        [extraActions]="getEmployeeActions">
     </app-base-table>
 
     <app-base-modal [(isOpen)]="showModal" title="បន្ថែមបុគ្គលិកថ្មី" size="lg">

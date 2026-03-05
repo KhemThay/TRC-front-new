@@ -17,7 +17,7 @@ import { BaseTableComponent } from '../../../../../shared/components/base-table/
         
         <div class="col-12">
             <label class="form-label text-default small fw-medium">បញ្ជីផលិតផល</label>
-            <app-base-table [columns]="columns" [items]="[]" [isLoading]="false"></app-base-table>
+            <app-base-table [columns]="columns" [items]="[]" [isLoading]="false" [isAction]="false"></app-base-table>
         </div>
         
         <div class="col-md-6">

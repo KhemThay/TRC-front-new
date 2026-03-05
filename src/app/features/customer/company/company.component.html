@@ -14,7 +14,7 @@
     </app-base-filter>
 
     <app-base-table [isLoading]="companyStore.isLoading()" [columns]="columns" [items]="companyStore.companies()"
-        [columnFormatters]="columnFormatters">
+        [columnFormatters]="columnFormatters" [extraActions]="getCompanyActions">
     </app-base-table>
 
     <app-base-modal [(isOpen)]="showModal" title="បន្ថែមក្រុមហ៊ុនថ្មី" size="lg">
