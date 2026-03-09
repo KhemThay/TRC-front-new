@@ -1,0 +1,154 @@
+<div class="page-fadeInUp">
+    <!-- Welcome Header -->
+    <div class="welcome-header mb-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+                <h3 class="fw-bold mb-1 text-default">
+                    គ្រប់គ្រងអ្នកប្រើប្រាស់
+                </h3>
+                <p class="text-muted mb-0 small">គ្រប់គ្រងអ្នកប្រើប្រាស់, តួនាទី, និងការកំណត់</p>
+            </div>
+            <app-base-button variant="primary" (btnClick)="openCreateModal()">
+                <i class="bi bi-person-plus me-2"></i> បន្ថែមអ្នកប្រើប្រាស់ថ្មី
+            </app-base-button>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-md-6 col-lg-3">
+            <app-base-stat-card title="Total Users" [value]="totalUsers()" icon="bi-people" variant="primary"
+                trend="12%" trendDirection="up" trendLabel="from last month">
+            </app-base-stat-card>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <app-base-stat-card title="Active Users" [value]="activeUsers()" icon="bi-person-check" variant="success"
+                trend="5%" trendDirection="up" trendLabel="from last month">
+            </app-base-stat-card>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <app-base-stat-card title="Inactive Users" [value]="inactiveUsers()" icon="bi-person-dash" variant="warning"
+                trend="2%" trendDirection="down" trendLabel="from last month">
+            </app-base-stat-card>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <app-base-stat-card title="System Roles" [value]="systemRoles()" icon="bi-shield-lock" variant="info"
+                trend="0%" trendDirection="neutral" trendLabel="No change">
+            </app-base-stat-card>
+        </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="mb-3">
+        <app-base-filter [filters]="filterConfig" [(modelValue)]="filterValues" [(search)]="searchQuery"
+            placeholder="Search users by name, email, or phone..."></app-base-filter>
+    </div>
+
+    <!-- Data Table -->
+    <app-base-table [items]="filteredUsers()" [columns]="columns" [customRenderers]="customRenderers"
+        [extraActions]="extraActions" [isAction]="true" [isLoading]="false"></app-base-table>
+</div>
+
+<!-- Create User Modal -->
+<app-base-modal [(isOpen)]="showCreateModal" title="Create New User">
+    <div class="row g-3">
+        <div class="col-12 col-md-6">
+            <app-base-input label="Username" [(value)]="newUser.username" placeholder="Enter username"
+                [required]="true"></app-base-input>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-base-input label="Email" type="email" [(value)]="newUser.email" placeholder="Enter email"
+                [required]="true"></app-base-input>
+        </div>
+        <div class="col-12">
+            <app-base-select-option label="Role" [(ngModel)]="newUser.role" [options]="roleOptions"
+                [required]="true"></app-base-select-option>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-base-input label="First Name" [(value)]="newUser.firstName" placeholder="First Name"
+                [required]="true"></app-base-input>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-base-input label="Last Name" [(value)]="newUser.lastName" placeholder="Last Name"
+                [required]="true"></app-base-input>
+        </div>
+        <div class="col-12">
+            <app-base-input label="Phone Number" [(value)]="newUser.phone" placeholder="Phone Number"
+                [required]="true"></app-base-input>
+        </div>
+    </div>
+    <ng-template #footer>
+        <app-base-button variant="primary" (btnClick)="createUser()">Create User</app-base-button>
+    </ng-template>
+</app-base-modal>
+
+<!-- Change Password Modal -->
+<app-base-modal [(isOpen)]="showPasswordModal" title="Change Password">
+    <div class="mb-3">
+        <app-base-input [label]="'New Password for ' + selectedUser()?.username" type="password" [(value)]="newPassword"
+            placeholder="Enter new password"></app-base-input>
+    </div>
+    <ng-template #footer>
+        <app-base-button variant="warning" (btnClick)="changePassword()">Update Password</app-base-button>
+    </ng-template>
+</app-base-modal>
+
+<!-- Change Personal Info Modal -->
+<app-base-modal [(isOpen)]="showPersonalInfoModal" title="Change Personal Info">
+    <div class="row g-3">
+        <div class="col-12 col-md-6">
+            <app-base-input label="First Name" [(value)]="personalInfoForm.firstName"></app-base-input>
+        </div>
+        <div class="col-12 col-md-6">
+            <app-base-input label="Last Name" [(value)]="personalInfoForm.lastName"></app-base-input>
+        </div>
+        <div class="col-12">
+            <app-base-input label="Phone Number" [(value)]="personalInfoForm.phone"></app-base-input>
+        </div>
+    </div>
+    <ng-template #footer>
+        <app-base-button variant="primary" (btnClick)="updatePersonalInfo()">Save Changes</app-base-button>
+    </ng-template>
+</app-base-modal>
+
+<!-- Change Email Modal -->
+<app-base-modal [(isOpen)]="showEmailModal" title="Change Email">
+    <div class="mb-3">
+        <app-base-input label="Current Email" [value]="selectedUser()?.email ?? ''" [disabled]="true"></app-base-input>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-default small fw-medium">New Email</label>
+        <div class="input-group">
+            <input type="email" class="form-control" style="height: 40px;" [(ngModel)]="emailForm.newEmail"
+                placeholder="Enter new email address">
+            <button class="btn btn-primary" style="height: 40px; display: flex; align-items: center;" type="button"
+                (click)="sendVerificationCode()">Send Code</button>
+        </div>
+    </div>
+
+    @if(emailForm.codeSent) {
+    <div class="mb-3 animate__animated animate__fadeIn mt-2">
+        <app-base-input label="Verification Code Sent" [(value)]="emailForm.verificationCode"
+            placeholder="Enter verification code"></app-base-input>
+    </div>
+    }
+
+    <ng-template #footer>
+        <app-base-button variant="success" [isDisabled]="!emailForm.codeSent || !emailForm.verificationCode"
+            (btnClick)="verifyAndChangeEmail()">Verify & Update Email</app-base-button>
+    </ng-template>
+</app-base-modal>
+
+<!-- Change Role Modal -->
+<app-base-modal [(isOpen)]="showRoleModal" title="Change Role">
+    <div class="mb-3">
+        <app-base-select-option [label]="'Role for ' + selectedUser()?.username" [(ngModel)]="roleForm.newRole"
+            [options]="roleOptions"></app-base-select-option>
+    </div>
+    <ng-template #footer>
+        <app-base-button variant="info" (btnClick)="changeRole()">Update Role</app-base-button>
+    </ng-template>
+</app-base-modal>

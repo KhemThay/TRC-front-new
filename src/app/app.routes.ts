@@ -95,4 +95,26 @@ export const routes: Routes = [
             },
         ],
     },
+    {
+        path: 'superadmin-dashboard',
+        canActivate: [authGuard],
+        loadComponent: () =>
+            import('./layout/superadmin-layout/superadmin-layout.component').then(
+                (m) => m.SuperadminLayoutComponent
+            ),
+        children: [
+            {
+                path: '',
+                redirectTo: 'user-management',
+                pathMatch: 'full'
+            },
+            {
+                path: 'user-management',
+                loadComponent: () =>
+                    import('./features/superadmin/user-management/user-management.component').then(
+                        (m) => m.UserManagementComponent
+                    ),
+            },
+        ],
+    },
 ];

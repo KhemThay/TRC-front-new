@@ -124,6 +124,8 @@ export class OtpComponent implements OnInit {
 
             if (roleName === 'Customer') {
                 this.router.navigate(['/dashboard']);
+            } else if (roleName.toLowerCase() === 'super admin' || roleName.toLowerCase() === 'superadmin') {
+                this.router.navigate(['/superadmin-dashboard']);
             } else {
                 this.router.navigate(['/admin-dashboard']);
             }

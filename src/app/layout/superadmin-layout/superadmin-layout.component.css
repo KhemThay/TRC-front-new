@@ -1,0 +1,42 @@
+.admin-layout {
+    min-height: 100vh;
+    background-color: var(--background-color);
+    overflow-x: hidden;
+}
+
+.content-wrapper {
+    margin-left: var(--sidebar-width);
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 10vh;
+}
+
+.content-wrapper.sidebar-collapsed {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+@media (max-width: 991.98px) {
+
+    .content-wrapper,
+    .content-wrapper.sidebar-collapsed {
+        margin-left: 0;
+    }
+}
+
+.mobile-menu-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1038;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--white);
+    color: var(--primary);
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+}

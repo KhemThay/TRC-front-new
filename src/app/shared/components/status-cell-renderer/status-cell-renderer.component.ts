@@ -64,7 +64,9 @@ export class StatusCellRendererComponent implements ICellRendererAngularComp {
         switch (this.value) {
             case 'Pending': return 'dot-warning';
             case 'Approved': return 'dot-success';
+            case 'Active': return 'dot-success';
             case 'Rejected': return 'dot-danger';
+            case 'Inactive': return 'dot-secondary';
             default: return 'dot-secondary';
         }
     }
@@ -73,7 +75,9 @@ export class StatusCellRendererComponent implements ICellRendererAngularComp {
         switch (this.value) {
             case 'Pending': return 'text-warning';
             case 'Approved': return 'text-success';
+            case 'Active': return 'text-success';
             case 'Rejected': return 'text-danger';
+            case 'Inactive': return 'text-secondary';
             default: return 'text-secondary';
         }
     }
@@ -82,7 +86,9 @@ export class StatusCellRendererComponent implements ICellRendererAngularComp {
         switch (this.value) {
             case 'Pending': return 'កំពុងត្រួតពិនិត្យ';
             case 'Approved': return 'បានអនុម័ត';
+            case 'Active': return 'សកម្ម';
             case 'Rejected': return 'បដិសេធ';
+            case 'Inactive': return 'អសកម្ម';
             default: return 'មិនស្គាល់';
         }
     }

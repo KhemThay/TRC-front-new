@@ -23,16 +23,39 @@ export const authGuard: CanActivateFn = async (route, state) => {
 
     const userRole = authService.currentUser()?.role?.name;
 
-    // Prevent Customer from accessing admin routes
-    if (userRole === 'Customer' && state.url.startsWith('/admin-dashboard')) {
-        router.navigate(['/dashboard']);
-        return false;
+    // Check Super Admin routes
+    if (state.url.startsWith('/superadmin-dashboard')) {
+        if (userRole?.toLowerCase() !== 'super admin' && userRole?.toLowerCase() !== 'superadmin') {
+            const redirectUrl = userRole === 'Customer' ? '/dashboard' : '/admin-dashboard';
+            router.navigate([redirectUrl]);
+            return false;
+        }
+        return true;
     }
 
-    // Prevent non-Customer from accessing customer routes
-    if (userRole !== 'Customer' && state.url.startsWith('/dashboard')) {
-        router.navigate(['/admin-dashboard']);
-        return false;
+    // Check Admin routes
+    if (state.url.startsWith('/admin-dashboard')) {
+        if (userRole?.toLowerCase() === 'super admin' || userRole?.toLowerCase() === 'superadmin') {
+            router.navigate(['/superadmin-dashboard']);
+            return false;
+        }
+        if (userRole === 'Customer') {
+            router.navigate(['/dashboard']);
+            return false;
+        }
+        return true;
+    }
+
+    // Check Customer routes
+    if (state.url.startsWith('/dashboard')) {
+        if (userRole !== 'Customer') {
+            const redirectUrl = (userRole?.toLowerCase() === 'super admin' || userRole?.toLowerCase() === 'superadmin')
+                ? '/superadmin-dashboard'
+                : '/admin-dashboard';
+            router.navigate([redirectUrl]);
+            return false;
+        }
+        return true;
     }
 
     return true;
@@ -56,6 +79,8 @@ export const publicGuard: CanActivateFn = async (route, state) => {
         const userRole = authService.currentUser()?.role?.name;
         if (userRole === 'Customer') {
             router.navigate(['/dashboard']);
+        } else if (userRole?.toLowerCase() === 'super admin' || userRole?.toLowerCase() === 'superadmin') {
+            router.navigate(['/superadmin-dashboard']);
         } else {
             router.navigate(['/admin-dashboard']);
         }

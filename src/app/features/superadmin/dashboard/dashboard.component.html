@@ -1,0 +1,42 @@
+<div class="page-fadeInUp">
+    <!-- Welcome Header -->
+    <div class="welcome-header mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+                <h3 class="fw-bold mb-1 text-default">
+                    សួស្ដី, {{ authStore.currentUser()?.username || 'Super Admin' }} 👋
+                </h3>
+                <p class="text-muted mb-0 small">{{ formattedDate() }}</p>
+            </div>
+            <div class="welcome-badge">
+                <i class="bi bi-shield-lock me-1"></i>
+                {{ authStore.currentUser()?.role?.name || 'Super Admin' }}
+            </div>
+        </div>
+    </div>
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-md-6 col-lg-3">
+            <app-base-stat-card title="Total Users" value="1,250" icon="bi-people" variant="primary" trend="12%"
+                trendDirection="up" trendLabel="from last month">
+            </app-base-stat-card>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <app-base-stat-card title="Active Users" value="1,100" icon="bi-person-check" variant="success" trend="5%"
+                trendDirection="up" trendLabel="from last month">
+            </app-base-stat-card>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <app-base-stat-card title="Inactive Users" value="150" icon="bi-person-dash" variant="warning" trend="2%"
+                trendDirection="down" trendLabel="from last month">
+            </app-base-stat-card>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <app-base-stat-card title="System Roles" value="4" icon="bi-shield-lock" variant="info" trend="0%"
+                trendDirection="neutral" trendLabel="No change">
+            </app-base-stat-card>
+        </div>
+    </div>
+</div>
