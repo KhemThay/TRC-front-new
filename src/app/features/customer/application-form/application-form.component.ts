@@ -50,16 +50,14 @@ export class ApplicationFormComponent implements OnInit {
     // Workflow definitions
     importSteps = [
         { label: 'ព័ត៌មានទូទៅ' },
-        { label: 'ព័ត៌មានអ្នកស្នើសុំ' },
-        { label: 'ព័ត៌មានក្រុមហ៊ុន' },
+        { label: 'ព័ត៌មានអ្នកស្នើសុំ និងក្រុមហ៊ុន' },
         { label: 'ព័ត៌មានអ្នកនាំចេញ' },
         { label: 'ឯកសារភ្ជាប់' },
         { label: 'ឯកសារស្នើសុំ' }
     ];
 
     certificateSteps = [
-        { label: 'ព័ត៌មានអ្នកស្នើសុំ' },
-        { label: 'ព័ត៌មានក្រុមហ៊ុន' },
+        { label: 'ព័ត៌មានអ្នកស្នើសុំ និងក្រុមហ៊ុន' },
         { label: 'ឯកសារស្នើសុំ' }
     ];
 

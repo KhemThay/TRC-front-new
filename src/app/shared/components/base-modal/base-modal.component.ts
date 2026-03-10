@@ -41,6 +41,7 @@ export class BaseModalComponent implements OnDestroy {
         lg: 'modal-lg',
         xl: 'modal-xl',
         middleFull: 'modal-xl modal-fullscreen-lg-down',
+        fullScreen: 'modal-fullscreen',
     };
 
     get sizeClass(): string {

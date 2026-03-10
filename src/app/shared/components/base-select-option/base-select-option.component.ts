@@ -13,6 +13,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule, NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 import { OverlayModule } from '@angular/cdk/overlay';
+import { FloatLabelModule } from 'primeng/floatlabel';
 
 @Component({
   selector: 'app-base-select-option',
@@ -22,6 +23,7 @@ import { OverlayModule } from '@angular/cdk/overlay';
     CommonModule,
     FormsModule,
     OverlayModule,
+    FloatLabelModule
   ],
   providers: [
     {
@@ -31,42 +33,62 @@ import { OverlayModule } from '@angular/cdk/overlay';
     }
   ],
   template: `
+    <!-- FloatLabel Wrapper when Label exists -->
     @if (label()) {
-      <label class="form-label text-default small fw-medium">
-        {{ label() }} @if (required()) { <span class="text-danger">*</span> }
-      </label>
+      <p-floatlabel variant="on">
+        <ng-container *ngTemplateOutlet="comboboxTpl"></ng-container>
+        <label>
+            {{ label() }} @if (required()) { <span class="text-danger">*</span> }
+        </label>
+      </p-floatlabel>
+    } @else {
+      <!-- Normal Wrapper when no Label -->
+      <ng-container *ngTemplateOutlet="comboboxTpl"></ng-container>
     }
-    
-    <div class="combobox-wrapper">
-      <div 
-        cdkOverlayOrigin 
-        #origin="cdkOverlayOrigin" 
-        class="select-box" 
-        [class.focus]="isOpen()"
-        [class.disabled]="disabled()"
-        (click)="toggleDropdown()"
-        tabindex="0"
-        (keydown)="onKeyDown($event)"
-      >
-        <div class="combobox-label">
-          <span class="selected-label-text" [class.text-muted]="!value()">{{ displayValue() }}</span>
+
+    <!-- Combobox Inner Template -->
+    <ng-template #comboboxTpl>
+      <div class="combobox-wrapper">
+        <div 
+          cdkOverlayOrigin 
+          #origin="cdkOverlayOrigin" 
+          class="select-box" 
+          [class.p-focus]="isOpen()"
+          [class.p-inputwrapper-focus]="isOpen()"
+          [class.p-filled]="value() !== null && value() !== ''"
+          [class.p-inputwrapper-filled]="value() !== null && value() !== ''"
+          [class.disabled]="disabled()"
+          (click)="toggleDropdown()"
+          tabindex="0"
+          (keydown)="onKeyDown($event)"
+        >
+          <div class="combobox-label">
+            <span class="selected-label-text" [class.text-muted]="!value()">
+              {{ displayValue() }}
+            </span>
+          </div>
+          
+          <input 
+            type="button"
+            [attr.aria-label]="label() || 'dropdown'" 
+            class="hidden-input"
+            [disabled]="disabled()"
+            [attr.aria-expanded]="isOpen()"
+            aria-haspopup="listbox"
+          />
+          
+          <span class="dropdown-arrow bi bi-chevron-down" [class.rotated]="isOpen()" aria-hidden="true"></span>
         </div>
         
-        <input 
-          type="button"
-          [attr.aria-label]="label() || 'dropdown'" 
-          class="hidden-input"
-          [disabled]="disabled()"
-          [attr.aria-expanded]="isOpen()"
-          aria-haspopup="listbox"
-        />
-        
-        <span class="dropdown-arrow bi bi-chevron-down" [class.rotated]="isOpen()" aria-hidden="true"></span>
+        <ng-container *ngTemplateOutlet="dropdownTpl"></ng-container>
       </div>
-      
+    </ng-template>
+
+    <!-- Dropdown Overlay Template -->
+    <ng-template #dropdownTpl>
       <ng-template
         cdkConnectedOverlay
-        [cdkConnectedOverlayOrigin]="origin"
+        [cdkConnectedOverlayOrigin]="originEl!"
         [cdkConnectedOverlayOpen]="isOpen()"
         [cdkConnectedOverlayHasBackdrop]="true"
         cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
@@ -100,13 +122,30 @@ import { OverlayModule } from '@angular/cdk/overlay';
           </div>
         </div>
       </ng-template>
-    </div>
+    </ng-template>
   `,
   styles: [`
     :host {
       display: block;
       width: 100%;
     }
+    
+    :host ::ng-deep .p-floatlabel:has(.p-inputwrapper-focus) label,
+    :host ::ng-deep .p-floatlabel:has(.p-inputwrapper-filled) label {
+        color: var(--primary) !important;
+        font-weight: 500 !important;
+        font-size: 0.8rem !important;
+        padding: 0 0.25rem;
+    }
+    :host ::ng-deep .p-floatlabel label {
+      background-color: var(--white) !important;
+      color: var(--text-color) !important;
+      font-size: 0.875rem;
+      font-weight: 400;
+      padding: 0 0.25rem;
+      pointer-events: none;
+    }
+
     .combobox-wrapper {
       display: block;
       width: 100%;
@@ -117,24 +156,27 @@ import { OverlayModule } from '@angular/cdk/overlay';
       position: relative;
       align-items: center;
       width: 100%;
-      min-height: 40px;
-      padding: 0.375rem 2.5rem 0.375rem 0.75rem;
+      height: 40px;
+      padding: 0 2.5rem 0 0.75rem;
       background-color: var(--white) !important;
       border: 1px solid var(--border-color, #ced4da) !important;
       border-radius: var(--border-radius, 0.375rem);
-      transition: border-color 0.2s;
+      transition: none;
       cursor: pointer;
     }
     .select-box:hover:not(.disabled) {
-      border-color: var(--border-color, #b1b7c1) !important;
+      border-color: var(--primary) !important;
+      outline: none !important;
+      box-shadow: none !important;
     }
     .select-box:focus {
-      border-color: var(--primary, #0d6efd) !important;
+      border-color: var(--primary) !important;
       outline: none;
     }
-    .select-box.focus {
-      border-color: var(--primary, #0d6efd) !important;
+    .select-box.p-focus {
+      border-color: var(--primary) !important;
       outline: none;
+      box-shadow: none !important;
     }
     .select-box.disabled {
       background-color: var(--bs-secondary-bg, #e9ecef) !important;
@@ -263,12 +305,12 @@ export class BaseSelectOptionComponent implements ControlValueAccessor {
 
   displayValue = computed(() => {
     const currentVal = this.value();
-    if (currentVal === null || currentVal === undefined) {
-      return this.placeholder();
+    if (currentVal === null || currentVal === undefined || currentVal === '') {
+      return this.label() ? '' : this.placeholder();
     }
     const opts = this.options();
     const selected = opts.find(o => o.value == currentVal);
-    return selected ? selected.text : this.placeholder();
+    return selected ? selected.text : (this.label() ? '' : this.placeholder());
   });
 
   writeValue(val: any): void {

@@ -1,18 +1,7 @@
 <div class="page-fadeInUp">
     <!-- Header -->
-    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 gap-3">
+    <div class="d-flex align-items-center mb-4">
         <h3 class="fw-bold mb-0 text-default">ទម្រង់បែបបទក្នុងការស្នើសុំ</h3>
-        <div class="d-flex align-items-center gap-2">
-            <div class="flex-grow-1">
-                <app-base-select-option [options]="formattedServiceOptions()" [ngModel]="selectedServiceId()"
-                    (ngModelChange)="onServiceChange($event)" placeholder="ជ្រើសរើសប្រភេទសេវា">
-                </app-base-select-option>
-            </div>
-            <app-base-button (btnClick)="openRequestModal()" variant="primary">
-                <span class="me-2"><i class="bi bi-plus-square"></i></span>
-                ស្នើសុំទម្រង់នេះ
-            </app-base-button>
-        </div>
     </div>
 
     <!-- Stat Cards -->
@@ -39,6 +28,19 @@
         </div>
     </div>
 
+    <!-- Actions: Apply New Service & Select Service -->
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+        <app-base-button (btnClick)="openRequestModal()" variant="primary">
+            <span class="me-2"><i class="bi bi-plus-square"></i></span>
+            ស្នើសុំទម្រង់នេះ
+        </app-base-button>
+        <div class="flex-grow-1">
+            <app-base-select-option [options]="formattedServiceOptions()" [ngModel]="selectedServiceId()"
+                (ngModelChange)="onServiceChange($event)" placeholder="ជ្រើសរើសប្រភេទសេវា">
+            </app-base-select-option>
+        </div>
+    </div>
+
     <!-- Filter -->
     <app-base-filter [filters]="filterConfig()" [modelValue]="appStore.filters()"
         (modelValueChange)="onFilterChange($event)" [search]="appStore.search()" (searchChange)="onSearchChange($event)"
@@ -51,7 +53,7 @@
     </app-base-table>
 
     <!-- Multi-step Modal -->
-    <app-base-modal [(isOpen)]="showModal" [title]="selectedServiceName" size="middleFull">
+    <app-base-modal [(isOpen)]="showModal" [title]="selectedServiceName" size="fullScreen">
         <div class="stepper-container">
             <!-- Stepper Header -->
             <div class="stepper-header mb-4 px-2">
@@ -72,22 +74,26 @@
             </div>
 
             <!-- Step Content -->
-            <div class="step-content pt-3 border-top mt-2" style="min-height: 200px;">
+            <div class="step-content pt-3 border-top mt-2">
                 <!-- Import Permit Flow (ID 1) -->
                 <ng-container *ngIf="selectedServiceId() === 1">
                     <app-general-form *ngIf="currentStep() === 0"></app-general-form>
-                    <app-applicant-form *ngIf="currentStep() === 1"></app-applicant-form>
-                    <app-company-form *ngIf="currentStep() === 2"></app-company-form>
-                    <app-exporter-form *ngIf="currentStep() === 3"></app-exporter-form>
-                    <app-document-form *ngIf="currentStep() === 4"></app-document-form>
-                    <app-attach-form *ngIf="currentStep() === 5"></app-attach-form>
+                    <div *ngIf="currentStep() === 1" class="d-flex flex-column gap-3">
+                        <app-applicant-form></app-applicant-form>
+                        <app-company-form></app-company-form>
+                    </div>
+                    <app-exporter-form *ngIf="currentStep() === 2"></app-exporter-form>
+                    <app-document-form *ngIf="currentStep() === 3"></app-document-form>
+                    <app-attach-form *ngIf="currentStep() === 4"></app-attach-form>
                 </ng-container>
 
                 <!-- Certificate Flow (Others) -->
                 <ng-container *ngIf="selectedServiceId() !== 1">
-                    <app-applicant-form *ngIf="currentStep() === 0"></app-applicant-form>
-                    <app-company-form *ngIf="currentStep() === 1"></app-company-form>
-                    <app-document-form *ngIf="currentStep() === 2"></app-document-form>
+                    <div *ngIf="currentStep() === 0" class="d-flex flex-column gap-3">
+                        <app-applicant-form></app-applicant-form>
+                        <app-company-form></app-company-form>
+                    </div>
+                    <app-document-form *ngIf="currentStep() === 1"></app-document-form>
                 </ng-container>
             </div>
         </div>

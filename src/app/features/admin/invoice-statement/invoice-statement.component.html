@@ -1,0 +1,140 @@
+<div class="page-fadeInUp">
+    <!-- Welcome Header -->
+    <div class="welcome-header mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+                <h3 class="fw-bold mb-1 text-default">
+                    វិក្កយបត្រ (Invoice Statement)
+                </h3>
+                <p class="text-muted mb-0 small">ពិនិត្យមើល និងគ្រប់គ្រងវិក្កយបត្រទាំងអស់</p>
+            </div>
+            <app-base-button variant="primary">
+                <i class="bi bi-download me-2"></i> ទាញយករបាយការណ៍
+            </app-base-button>
+        </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="mb-4">
+        <app-base-filter [filters]="filterConfig" [(modelValue)]="filterValues" [(search)]="searchQuery"
+            placeholder="Search invoice by Inv No, App ID, or Company..."></app-base-filter>
+    </div>
+
+    <!-- Data Table -->
+    <app-base-table [items]="invoices()" [columns]="columns" [customRenderers]="customRenderers" [isAction]="true"
+        [extraActions]="extraActions" [isLoading]="false"></app-base-table>
+
+    <!-- Details Modal -->
+    <app-base-modal [(isOpen)]="showDetailsModal" [title]="'ព័ត៌មានលម្អិតវិក្កយបត្រ / Invoice Details'" size="lg">
+        <div *ngIf="selectedInvoice()">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h6 class="text-muted mb-2 border-bottom pb-2">Invoice Information</h6>
+                    <div class="d-flex flex-column gap-2 mb-4">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">Invoice No:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.invoice_no || '-'}}</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">Invoice Date:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.invoice_date ?
+                                (selectedInvoice()?.invoice_date | date:'mediumDate') : '-'}}</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">Created At:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.created_at | date:'medium'}}</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">Updated At:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.updated_at | date:'medium'}}</span>
+                        </div>
+                    </div>
+
+                    <h6 class="text-muted mb-2 border-bottom pb-2">Application Details</h6>
+                    <div class="d-flex flex-column gap-2 mb-4">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">App ID:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.application_id || '-'}}</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">App Form ID:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.application_form_id || '-'}}</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">Service No:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.service_no || '-'}}</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">App Receipt No:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.application_receipt_no ||
+                                '-'}}</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">App Receipt Date:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.application_receipt_date ?
+                                (selectedInvoice()?.application_receipt_date | date:'mediumDate') : '-'}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted mb-2 border-bottom pb-2">Company Information</h6>
+                    <div class="d-flex flex-column gap-2 mb-4">
+                        <div class="d-flex flex-column mb-1">
+                            <span class="text-muted small">Name (KM):</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.company_name_km || '-'}}</span>
+                        </div>
+                        <div class="d-flex flex-column">
+                            <span class="text-muted small">Name (EN):</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.company_name_en || '-'}}</span>
+                        </div>
+                    </div>
+
+                    <h6 class="text-muted mb-2 border-bottom pb-2">Receipt Information</h6>
+                    <div class="d-flex flex-column gap-2 mb-4">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">Receipt Payment No:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.receipt_payment_no || '-'}}</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">Receipt Payment Date:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.receipt_payment_date ?
+                                (selectedInvoice()?.receipt_payment_date | date:'mediumDate') : '-'}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-2">
+                    <div class="p-3 bg-light rounded-3 d-flex flex-column gap-3">
+                        <h6 class="text-muted mb-0 border-bottom pb-2 border-secondary">Payment Details</h6>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted small">Bank Name:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.bank_name || '-'}}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted small">Exchange Rate ID:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.exchange_rate_id || '-'}}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted small">Exchange Rate:</span>
+                            <span class="fw-medium text-dark">៛ {{selectedInvoice()?.rate_per_usd}} / $1</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted small">Amount KHR:</span>
+                            <span class="fw-medium text-dark">{{selectedInvoice()?.amount_khr ? '៛ ' +
+                                selectedInvoice()?.amount_khr : '-'}}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center pt-2 border-top border-secondary">
+                            <span class="text-muted fw-bold">Amount USD:</span>
+                            <span class="fw-bold text-primary fs-5">${{selectedInvoice()?.amount_usd || '0.00'}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ng-template #footer>
+            <app-base-button variant="outline-primary" (click)="showDetailsModal.set(false)">បិទ
+                (Close)</app-base-button>
+        </ng-template>
+    </app-base-modal>
+</div>

@@ -10,7 +10,7 @@ import { BaseSelectOptionComponent } from '../../../../../shared/components/base
     imports: [CommonModule, FormsModule, BaseInputComponent, BaseSelectOptionComponent],
     template: `
     <div>
-        <div class="mb-3" *ngIf="isSelection">
+        <div class="mb-2" *ngIf="isSelection">
             <app-base-select-option label="ព័ត៌មានរបស់ក្រុមហ៊ុន :" [(ngModel)]="company" [options]="companyOptions"></app-base-select-option>
         </div>
         
@@ -58,7 +58,7 @@ export class CompanyFormComponent implements OnChanges {
     @Input() isSelection = true;
     @Input() formData: any = null;
 
-    company = '2';
+    company = '1';
 
     // Form field signals
     nameKm = signal('');

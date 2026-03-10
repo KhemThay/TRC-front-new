@@ -87,7 +87,7 @@ export class UserManagementComponent implements OnInit {
         { key: 'personalInfo', label: 'Personal Info' },
         { key: 'registeredAt', label: 'Registered Date' },
         { key: 'twoFactorEnabled', label: '2FA Setup' },
-        { key: 'active', label: 'Status' }
+        { key: 'statusText', label: 'Status' }
     ];
 
     customRenderers = {
@@ -117,7 +117,7 @@ export class UserManagementComponent implements OnInit {
                 ? `<div class="d-flex align-items-center text-success"><i class="bi bi-shield-check me-2"></i> On</div>`
                 : `<div class="d-flex align-items-center text-muted"><i class="bi bi-shield-x me-2"></i> Off</div>`;
         },
-        active: StatusCellRendererComponent
+        statusText: StatusCellRendererComponent
     };
 
     extraActions = (user: StaticUser) => {
@@ -125,35 +125,43 @@ export class UserManagementComponent implements OnInit {
             {
                 label: 'Change Password',
                 icon: 'bi-key',
-                action: () => this.openPasswordModal(user)
+                onClick: () => this.openPasswordModal(user)
             },
             {
                 label: 'Change Personal Info',
                 icon: 'bi-person',
-                action: () => this.openPersonalInfoModal(user)
+                onClick: () => this.openPersonalInfoModal(user)
             },
             {
                 label: 'Change Email',
                 icon: 'bi-envelope',
-                action: () => this.openEmailModal(user)
+                onClick: () => this.openEmailModal(user)
             },
             {
                 label: 'Change Role',
                 icon: 'bi-shield-lock',
-                action: () => this.openRoleModal(user)
+                onClick: () => this.openRoleModal(user)
             },
             {
                 label: user.active ? 'Deactivate User' : 'Activate User',
                 icon: user.active ? 'bi-person-x' : 'bi-person-check',
-                action: () => this.toggleActive(user)
+                danger: user.active,
+                onClick: () => this.toggleActive(user)
             }
         ];
 
         if (user.twoFactorEnabled) {
             actions.push({
                 label: 'Remove 2FA',
-                icon: 'bi-phone-vibrate text-danger',
-                action: () => this.remove2FA(user)
+                icon: 'bi-phone-vibrate',
+                danger: true,
+                onClick: () => this.remove2FA(user)
+            });
+        } else {
+            actions.push({
+                label: 'Enable 2FA',
+                icon: 'bi-shield-check',
+                onClick: () => this.enable2FA(user)
             });
         }
 
@@ -207,10 +215,10 @@ export class UserManagementComponent implements OnInit {
             result = result.filter(u => u.active === isActive);
         }
 
-        // Map status for StatusCellRenderer
+        // Map status for StatusCellRenderer without overwriting the active boolean
         return result.map(u => ({
             ...u,
-            active: u.active ? 'Active' : 'Inactive'
+            statusText: u.active ? 'Active' : 'Inactive'
         }));
     });
 
@@ -258,9 +266,11 @@ export class UserManagementComponent implements OnInit {
     }
 
     remove2FA(user: StaticUser) {
-        if (confirm(`Are you sure you want to remove 2FA for ${user.username}?`)) {
-            this.userService.remove2FA(user.id);
-        }
+        this.userService.remove2FA(user.id);
+    }
+
+    enable2FA(user: StaticUser) {
+        this.userService.updateUser(user.id, { twoFactorEnabled: true });
     }
 
     openPersonalInfoModal(user: StaticUser) {

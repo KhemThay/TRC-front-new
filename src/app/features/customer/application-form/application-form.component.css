@@ -9,7 +9,9 @@
 
 .stepper-step {
     position: relative;
-    min-width: 100px;
+    flex: 1 1 0 !important;
+    width: 0;
+    min-width: 0;
     z-index: 1;
 }
 
@@ -40,8 +42,8 @@
     content: '';
     position: absolute;
     top: 18px;
-    left: calc(50% + 18px);
-    width: calc(100% - 36px);
+    left: 50%;
+    width: 100%;
     height: 2px;
     background-color: #dee2e6;
     z-index: 0;

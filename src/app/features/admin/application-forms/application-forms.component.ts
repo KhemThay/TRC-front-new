@@ -88,6 +88,90 @@ export class ApplicationFormsComponent implements OnInit {
     }
 
     getAppFormActions = (item: any) => {
+        if (this.selectedServiceId() === 1) {
+            return [
+                {
+                    label: 'View',
+                    icon: 'bi bi-eye',
+                    onClick: () => console.log('View:', item)
+                },
+                {
+                    label: 'Check',
+                    icon: 'bi bi-file-check',
+                    onClick: () => console.log('Check:', item)
+                },
+                {
+                    label: 'Approve',
+                    icon: 'bi bi-check-circle',
+                    onClick: () => console.log('Approve:', item)
+                },
+                {
+                    label: 'Reject',
+                    icon: 'bi bi-x-circle',
+                    danger: true,
+                    onClick: () => console.log('Reject:', item)
+                },
+                {
+                    label: 'Certificate Payment Invoice',
+                    icon: 'bi bi-receipt',
+                    onClick: () => console.log('Certificate Payment Invoice:', item)
+                },
+                {
+                    label: 'Certificate Payment Receipt',
+                    icon: 'bi bi-file-earmark-text',
+                    onClick: () => console.log('Certificate Payment Receipt:', item)
+                },
+                {
+                    label: 'Check Status',
+                    icon: 'bi bi-info-circle',
+                    onClick: () => console.log('Check Status:', item)
+                }
+            ];
+        } else if (this.selectedServiceId() === 2) {
+            return [
+                {
+                    label: 'View Application',
+                    icon: 'bi bi-eye',
+                    onClick: () => console.log('View Application:', item)
+                },
+                {
+                    label: 'Certificate Payment Invoice',
+                    icon: 'bi bi-receipt',
+                    onClick: () => console.log('Certificate Payment Invoice:', item)
+                },
+                {
+                    label: 'Application Request Payment',
+                    icon: 'bi bi-credit-card',
+                    onClick: () => console.log('Application Request Payment:', item)
+                },
+                {
+                    label: 'Application Certificate Payment',
+                    icon: 'bi bi-credit-card-2-front',
+                    onClick: () => console.log('Application Certificate Payment:', item)
+                },
+                {
+                    label: 'Form Payment Receipt',
+                    icon: 'bi bi-file-earmark-text',
+                    onClick: () => console.log('Form Payment Receipt:', item)
+                },
+                {
+                    label: 'Certificate Payment Receipt',
+                    icon: 'bi bi-file-earmark-check',
+                    onClick: () => console.log('Certificate Payment Receipt:', item)
+                },
+                {
+                    label: 'Download Certificate',
+                    icon: 'bi bi-download',
+                    onClick: () => console.log('Download Certificate:', item)
+                },
+                {
+                    label: 'Check Status',
+                    icon: 'bi bi-info-circle',
+                    onClick: () => console.log('Check Status:', item)
+                }
+            ];
+        }
+
         return [
             {
                 label: 'ពិនិត្យមើល',

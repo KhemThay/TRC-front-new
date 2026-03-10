@@ -1,0 +1,55 @@
+<div class="page-fadeInUp">
+    <!-- Welcome Header -->
+    <div class="welcome-header mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+                <h3 class="fw-bold mb-1 text-default">
+                    អត្រាប្តូរប្រាក់ (Exchange Rate)
+                </h3>
+                <p class="text-muted mb-0 small">ពិនិត្យមើល និងគ្រប់គ្រងអត្រាប្តូរប្រាក់</p>
+            </div>
+            <app-base-button variant="primary" (click)="openAddModal()">
+                <i class="bi bi-plus-circle me-2"></i> បន្ថែមថ្មី
+            </app-base-button>
+        </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="mb-4">
+        <app-base-filter [filters]="filterConfig" [(modelValue)]="filterValues" [(search)]="searchQuery"
+            placeholder="ស្វែងរក..."></app-base-filter>
+    </div>
+
+    <!-- Data Table -->
+    <app-base-table [items]="rates()" [columns]="columns" [customRenderers]="customRenderers" [isAction]="true"
+        [extraActions]="null" [isLoading]="false"></app-base-table>
+
+    <!-- Add New Rate Modal -->
+    <app-base-modal [(isOpen)]="showAddModal" [title]="'បន្ថែមអត្រាប្តូរប្រាក់ថ្មី / Add New Exchange Rate'" size="md">
+        <div class="row g-3">
+            <div class="col-12 z-index-2">
+                <app-base-select-option [options]="currencyOptions" [(ngModel)]="newRate.currency"
+                    placeholder="ជ្រើសរើសរូបិយប័ណ្ណ" label="រូបិយប័ណ្ណ / Currency"
+                    [required]="true"></app-base-select-option>
+            </div>
+
+            <div class="col-12">
+                <app-base-input label="អត្រាប្តូរប្រាក់ថ្មី (រៀល/$1) / Rate per USD (KHR)"
+                    [(value)]="newRate.rate_per_usd" type="number" placeholder="ឧ. 4100">
+                </app-base-input>
+            </div>
+        </div>
+
+        <ng-template #footer>
+            <div class="d-flex justify-content-end gap-2 w-100">
+                <app-base-button variant="outline-primary" (click)="showAddModal.set(false)" [isDisabled]="isSaving()">
+                    បោះបង់ (Cancel)
+                </app-base-button>
+                <app-base-button variant="primary" (click)="saveNewRate()" [isLoading]="isSaving()"
+                    [isDisabled]="!newRate.rate_per_usd">
+                    រក្សាទុក (Save)
+                </app-base-button>
+            </div>
+        </ng-template>
+    </app-base-modal>
+</div>

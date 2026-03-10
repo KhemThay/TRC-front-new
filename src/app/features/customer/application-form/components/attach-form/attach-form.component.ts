@@ -18,14 +18,14 @@ interface AttachItem {
         <div class="attach-section mb-4">
             <div class="section-header d-flex justify-content-between align-items-center mb-3">
                 <div class="section-title fw-bold">
-                    <i class="bi bi-receipt me-2 text-primary"></i>
+                    <i class="bi bi-receipt me-2"></i>
                     <span>Invoice No</span>
                 </div>
                 <button type="button" class="btn btn-sm btn-outline-primary" (click)="addInvoice()">
                     <i class="bi bi-plus-lg me-1"></i> បន្ថែមទៀត
                 </button>
             </div>
-            <div *ngFor="let item of invoices; let idx = index" class="attach-row p-3 border rounded mb-2">
+            <div *ngFor="let item of invoices; let idx = index" class="attach-row mb-3">
                 <div class="row g-3 align-items-end">
                     <div class="col-md-6">
                         <app-base-input [(value)]="item.number" placeholder="បញ្ចូលលេខ Invoice" label="Invoice No"></app-base-input>
@@ -46,14 +46,14 @@ interface AttachItem {
         <div class="attach-section mb-4">
             <div class="section-header d-flex justify-content-between align-items-center mb-3">
                 <div class="section-title fw-bold">
-                    <i class="bi bi-box-seam me-2 text-primary"></i>
+                    <i class="bi bi-box-seam me-2"></i>
                     <span>Packing List</span>
                 </div>
                 <button type="button" class="btn btn-sm btn-outline-primary" (click)="addPackingList()">
                     <i class="bi bi-plus-lg me-1"></i> បន្ថែមទៀត
                 </button>
             </div>
-            <div *ngFor="let item of packingLists; let idx = index" class="attach-row p-3 border rounded mb-2">
+            <div *ngFor="let item of packingLists; let idx = index" class="attach-row mb-3">
                 <div class="row g-3 align-items-end">
                     <div class="col-md-6">
                         <app-base-input [(value)]="item.number" placeholder="បញ្ចូលលេខ Packing List" label="Packing List"></app-base-input>
@@ -74,11 +74,11 @@ interface AttachItem {
         <div class="attach-section">
             <div class="section-header mb-3">
                 <div class="section-title fw-bold">
-                    <i class="bi bi-airplane me-2 text-primary"></i>
+                    <i class="bi bi-airplane me-2"></i>
                     <span>Air Waybill / Bill of Lading</span>
                 </div>
             </div>
-            <div class="attach-row p-3 border rounded">
+            <div class="attach-row">
                 <div class="row g-3 align-items-end">
                     <div class="col-md-6">
                         <app-base-input [(value)]="airWaybill.number" placeholder="បញ្ចូលលេខ Air Waybill" label="Air Waybill / Bill of Lading"></app-base-input>
@@ -93,7 +93,10 @@ interface AttachItem {
   `,
     styles: [`
     :host { display: block; }
-    .attach-row { background: var(--white); }
+    .attach-row { background: var(--white); }\
+    .section-title .bi {
+        color: var(--primary);
+    }
   `]
 })
 export class AttachFormComponent {
