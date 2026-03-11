@@ -54,68 +54,110 @@
 
     <!-- Multi-step Modal -->
     <app-base-modal [(isOpen)]="showModal" [title]="selectedServiceName" size="fullScreen">
-        <div class="stepper-container">
-            <!-- Stepper Header -->
-            <div class="stepper-header mb-4 px-2">
-                <div class="stepper-track d-flex justify-content-center">
-                    <div *ngFor="let step of currentSteps; let idx = index; let last = last"
-                        class="stepper-step flex-fill d-flex flex-column align-items-center"
-                        [class.active]="currentStep() === idx" [class.completed]="currentStep() > idx">
-                        <div class="step-indicator position-relative z-1 mb-2">
-                            <div
-                                class="step-circle d-flex align-items-center justify-content-center rounded-circle border border-2 bg-white fw-bold">
-                                <i *ngIf="currentStep() > idx" class="bi bi-check-lg text-success"></i>
-                                <span *ngIf="currentStep() <= idx">{{ idx + 1 }}</span>
-                            </div>
-                        </div>
-                        <div class="step-label small fw-medium text-center">{{ step.label }}</div>
+        <p-tabs *ngIf="selectedServiceId() === 1" [value]="currentStep()" (valueChange)="onStepChange($event)">
+            <p-tablist>
+                <p-tab *ngFor="let step of currentSteps; let idx = index" [value]="idx">
+                    <span class="fw-medium px-2">{{ step.label }}</span>
+                </p-tab>
+            </p-tablist>
+
+            <p-tabpanels class="mt-4">
+                <!-- Import Permit Flow (ID 1) -->
+                <p-tabpanel [value]="0">
+                    <div class="section-title mb-4">
+                        <h6 class="fw-bold border-bottom pb-2" style="color: var(--primary)"><i
+                                class="bi bi-info-circle me-2"></i>ព័ត៌មានទូទៅ</h6>
                     </div>
+                    <app-general-form></app-general-form>
+                    <div class="row g-3">
+                        <div class="col-lg-6">
+                            <div class="section-title mb-3">
+                                <h6 class="fw-bold border-bottom pb-2" style="color: var(--primary)"><i
+                                        class="bi bi-box-seam me-2"></i>ព័ត៌មានអ្នកនាំចេញ</h6>
+                            </div>
+                            <app-exporter-form></app-exporter-form>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="section-title mb-3">
+                                <h6 class="fw-bold border-bottom pb-2" style="color: var(--primary)"><i
+                                        class="bi bi-paperclip me-2"></i>ឯកសារភ្ជាប់</h6>
+                            </div>
+                            <app-attach-form></app-attach-form>
+                        </div>
+                    </div>
+                </p-tabpanel>
+                <p-tabpanel [value]="1">
+                    <div class="row g-3">
+                        <div class="col-lg-6 d-flex flex-column gap-3">
+                            <div class="section-title mb-1">
+                                <h6 class="fw-bold border-bottom pb-2" style="color: var(--primary)"><i
+                                        class="bi bi-person me-2"></i>ព័ត៌មានអ្នកស្នើសុំ និងក្រុមហ៊ុន</h6>
+                            </div>
+                            <app-applicant-form></app-applicant-form>
+                            <app-company-form></app-company-form>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="section-title mb-3">
+                                <h6 class="fw-bold border-bottom pb-2" style="color: var(--primary)"><i
+                                        class="bi bi-file-earmark-text me-2"></i>ឯកសារស្នើសុំ</h6>
+                            </div>
+                            <app-document-form></app-document-form>
+                        </div>
+                    </div>
+                </p-tabpanel>
+            </p-tabpanels>
+        </p-tabs>
+
+        <!-- Certificate Flow (Others) Layout: Split 50/50 without tabs -->
+        <ng-container *ngIf="selectedServiceId() !== 1">
+            <div class="row g-3">
+                <div class="col-lg-6 d-flex flex-column gap-3">
+                    <div class="section-title mb-1">
+                        <h6 class="fw-bold border-bottom pb-2" style="color: var(--primary)"><i
+                                class="bi bi-person me-2"></i>ព័ត៌មានអ្នកស្នើសុំ និងក្រុមហ៊ុន</h6>
+                    </div>
+                    <app-applicant-form></app-applicant-form>
+                    <app-company-form></app-company-form>
+                </div>
+                <div class="col-lg-6">
+                    <div class="section-title mb-3">
+                        <h6 class="fw-bold border-bottom pb-2" style="color: var(--primary)"><i
+                                class="bi bi-file-earmark-text me-2"></i>ឯកសារស្នើសុំ</h6>
+                    </div>
+                    <app-document-form></app-document-form>
                 </div>
             </div>
-
-            <!-- Step Content -->
-            <div class="step-content pt-3 border-top mt-2">
-                <!-- Import Permit Flow (ID 1) -->
-                <ng-container *ngIf="selectedServiceId() === 1">
-                    <app-general-form *ngIf="currentStep() === 0"></app-general-form>
-                    <div *ngIf="currentStep() === 1" class="d-flex flex-column gap-3">
-                        <app-applicant-form></app-applicant-form>
-                        <app-company-form></app-company-form>
-                    </div>
-                    <app-exporter-form *ngIf="currentStep() === 2"></app-exporter-form>
-                    <app-document-form *ngIf="currentStep() === 3"></app-document-form>
-                    <app-attach-form *ngIf="currentStep() === 4"></app-attach-form>
-                </ng-container>
-
-                <!-- Certificate Flow (Others) -->
-                <ng-container *ngIf="selectedServiceId() !== 1">
-                    <div *ngIf="currentStep() === 0" class="d-flex flex-column gap-3">
-                        <app-applicant-form></app-applicant-form>
-                        <app-company-form></app-company-form>
-                    </div>
-                    <app-document-form *ngIf="currentStep() === 1"></app-document-form>
-                </ng-container>
-            </div>
-        </div>
+        </ng-container>
 
         <!-- Footer projected into modal-footer -->
         <ng-template #footer>
             <div class="d-flex w-100 gap-2">
-                <app-base-button *ngIf="currentStep() > 0" variant="outline-primary" (btnClick)="prevStep()">
-                    <i class="bi bi-arrow-left me-1"></i> ថយក្រោយ
-                </app-base-button>
-                <div class="flex-grow-1"></div>
-                <div class="d-flex gap-2">
-                    <app-base-button *ngIf="currentStep() < currentSteps.length - 1" variant="primary"
-                        (btnClick)="nextStep()">
-                        បន្ទាប់ <i class="bi bi-arrow-right ms-1"></i>
+                <ng-container *ngIf="selectedServiceId() === 1">
+                    <app-base-button *ngIf="currentStep() > 0" variant="outline-primary" (btnClick)="prevStep()">
+                        <i class="bi bi-arrow-left me-1"></i> ថយក្រោយ
                     </app-base-button>
+                    <div class="flex-grow-1"></div>
+                    <div class="d-flex gap-2">
+                        <app-base-button *ngIf="currentStep() < currentSteps.length - 1" variant="primary"
+                            (btnClick)="nextStep()">
+                            បន្ទាប់ <i class="bi bi-arrow-right ms-1"></i>
+                        </app-base-button>
 
-                    <app-base-button *ngIf="currentStep() === currentSteps.length - 1" variant="primary"
-                        (btnClick)="handleSubmit()" [isLoading]="isSubmitting()">
-                        បញ្ជូនការស្នើសុំ
-                    </app-base-button>
-                </div>
+                        <app-base-button *ngIf="currentStep() === currentSteps.length - 1" variant="primary"
+                            (btnClick)="handleSubmit()" [isLoading]="isSubmitting()">
+                            បញ្ជូនការស្នើសុំ
+                        </app-base-button>
+                    </div>
+                </ng-container>
+
+                <!-- Footer for Service Option 2 (No Stepper) -->
+                <ng-container *ngIf="selectedServiceId() !== 1">
+                    <div class="d-flex w-100 justify-content-end">
+                        <app-base-button variant="primary" (btnClick)="handleSubmit()" [isLoading]="isSubmitting()">
+                            បញ្ជូនការស្នើសុំ
+                        </app-base-button>
+                    </div>
+                </ng-container>
             </div>
         </ng-template>
     </app-base-modal>

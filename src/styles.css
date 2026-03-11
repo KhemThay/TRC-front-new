@@ -185,20 +185,24 @@ body {
 }
 
 /* AG Grid Scrollbar Refinement */
-.ag-body-viewport::-webkit-scrollbar {
+.ag-body-viewport::-webkit-scrollbar,
+.ag-body-horizontal-scroll-viewport::-webkit-scrollbar {
     width: 6px;
     height: 6px;
 }
 
-.ag-body-viewport::-webkit-scrollbar-track {
+.ag-body-viewport::-webkit-scrollbar-track,
+.ag-body-horizontal-scroll-viewport::-webkit-scrollbar-track {
     background: transparent;
 }
 
-.ag-body-viewport::-webkit-scrollbar-thumb {
+.ag-body-viewport::-webkit-scrollbar-thumb,
+.ag-body-horizontal-scroll-viewport::-webkit-scrollbar-thumb {
     background: #cbd5e1;
     border-radius: 4px;
 }
 
-.ag-body-viewport::-webkit-scrollbar-thumb:hover {
+.ag-body-viewport::-webkit-scrollbar-thumb:hover,
+.ag-body-horizontal-scroll-viewport::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
 }

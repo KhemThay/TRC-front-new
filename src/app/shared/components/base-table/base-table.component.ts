@@ -10,7 +10,7 @@ ModuleRegistry.registerModules([AllCommunityModule]);
   standalone: true,
   imports: [CommonModule, AgGridAngular],
   template: `
-    <div class="card border-0 shadow-sm mb-4 dashboard-card position-relative w-100 overflow-hidden">
+    <div class="card border-0 shadow-sm mb-2 dashboard-card position-relative w-100">
       <div class="p-0 w-100">
         <div *ngIf="isLoading" class="position-absolute w-100 h-100 bg-white d-flex align-items-center justify-content-center" style="z-index: 10; opacity: 0.8; border-radius: var(--border-radius);">
            <div class="spinner-border text-primary" role="status">
@@ -77,7 +77,21 @@ export class BaseTableComponent implements OnChanges {
             }
             return params.value;
           },
-          cellRenderer: this.customRenderers[col.key] ? this.customRenderers[col.key] : undefined
+          cellRenderer: this.customRenderers[col.key] ? this.customRenderers[col.key] : (params: any) => {
+            const val = params.valueFormatted !== undefined && params.valueFormatted !== null ? params.valueFormatted : params.value;
+            if (val && typeof val === 'string' && val.length > 100) {
+              const div = document.createElement('div');
+              div.className = 'text-limit-2-lines';
+              div.title = val;
+              div.style.lineHeight = '1.4';
+              div.style.whiteSpace = 'normal';
+              div.style.paddingTop = '8px';
+              div.style.wordBreak = 'break-word';
+              div.innerText = val;
+              return div;
+            }
+            return val;
+          }
         };
       });
 

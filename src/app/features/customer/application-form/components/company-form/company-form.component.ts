@@ -23,16 +23,16 @@ import { BaseSelectOptionComponent } from '../../../../../shared/components/base
                     <app-base-input placeholder="ឈ្មោះក្រុមហ៊ុនជាភាសាឡាតាំង" label="ឈ្មោះក្រុមហ៊ុន (ឡាតាំង)" [(value)]="nameEn"></app-base-input>
                 </div>
                 <div class="col-md-6">
-                    <app-base-select-option placeholder="រាជធានី / ខេត្ត" label="រាជធានី / ខេត្ត" [(ngModel)]="capitalProvince"></app-base-select-option>
+                    <app-base-select-option placeholder="រាជធានី / ខេត្ត" label="រាជធានី / ខេត្ត" [(ngModel)]="capitalProvince" [options]="provinceOptions"></app-base-select-option>
                 </div>
                 <div class="col-md-6">
-                    <app-base-select-option placeholder="ស្រុក / ខណ្ឌ" label="ស្រុក / ខណ្ឌ" [(ngModel)]="district"></app-base-select-option>
+                    <app-base-select-option placeholder="ស្រុក / ខណ្ឌ" label="ស្រុក / ខណ្ឌ" [(ngModel)]="district" [options]="districtOptions"></app-base-select-option>
                 </div>
                 <div class="col-md-6">
-                    <app-base-select-option placeholder="ឃុំ / សង្កាត់" label="ឃុំ / សង្កាត់" [(ngModel)]="commune"></app-base-select-option>
+                    <app-base-select-option placeholder="ឃុំ / សង្កាត់" label="ឃុំ / សង្កាត់" [(ngModel)]="commune" [options]="communeOptions"></app-base-select-option>
                 </div>
                 <div class="col-md-6">
-                    <app-base-select-option placeholder="ភូមិ" label="ភូមិ" [(ngModel)]="village"></app-base-select-option>
+                    <app-base-select-option placeholder="ភូមិ" label="ភូមិ" [(ngModel)]="village" [options]="villageOptions"></app-base-select-option>
                 </div>
                 <div class="col-md-6">
                     <app-base-input placeholder="ផ្ទះលេខ" label="ផ្ទះលេខ" [(value)]="houseNo"></app-base-input>
@@ -75,6 +75,30 @@ export class CompanyFormComponent implements OnChanges {
     companyOptions = [
         { value: '1', text: 'ក្រុមហ៊ុន អេប៊ីស៊ី' },
         { value: '2', text: 'ផ្សេងទៀត' },
+    ];
+
+    provinceOptions = [
+        { value: 'Phnom Penh', text: 'ភ្នំពេញ' },
+        { value: 'Siem Reap', text: 'សៀមរាប' },
+        { value: 'Battambang', text: 'បាត់ដំបង' }
+    ];
+
+    districtOptions = [
+        { value: 'Daun Penh', text: 'ដូនពេញ' },
+        { value: 'Toul Kork', text: 'ទួលគោក' },
+        { value: 'Chamkarmon', text: 'ចំការមន' }
+    ];
+
+    communeOptions = [
+        { value: 'Phsar Thmey 1', text: 'ផ្សារថ្មីទី១' },
+        { value: 'Phsar Thmey 2', text: 'ផ្សារថ្មីទី២' },
+        { value: 'Boeung Keng Kang 1', text: 'បឹងកេងកងទី១' }
+    ];
+
+    villageOptions = [
+        { value: 'Village 1', text: 'ភូមិ១' },
+        { value: 'Village 2', text: 'ភូមិ២' },
+        { value: 'Village 3', text: 'ភូមិ៣' }
     ];
 
     ngOnChanges(changes: SimpleChanges): void {

@@ -3,28 +3,3 @@
     background-color: var(--background-color);
     color: var(--primary);
 }
-
-/* Custom scrollbar for modal body */
-.modal-body {
-    scrollbar-width: thin;
-    scrollbar-color: var(--primary) transparent;
-}
-
-.modal-body::-webkit-scrollbar {
-    width: 6px;
-}
-
-.modal-body::-webkit-scrollbar-track {
-    background: transparent;
-    border-radius: 10px;
-}
-
-.modal-body::-webkit-scrollbar-thumb {
-    background: rgba(var(--primary-rgb, 99, 102, 241), 0.3);
-    border-radius: 10px;
-    transition: background 0.2s ease;
-}
-
-.modal-body::-webkit-scrollbar-thumb:hover {
-    background: var(--primary);
-}

@@ -17,6 +17,7 @@ import { CompanyFormComponent } from './components/company-form/company-form.com
 import { ExporterFormComponent } from './components/exporter-form/exporter-form.component';
 import { AttachFormComponent } from './components/attach-form/attach-form.component';
 import { DocumentFormComponent } from './components/document-form/document-form.component';
+import { TabsModule } from 'primeng/tabs';
 
 @Component({
     selector: 'app-application-form',
@@ -35,7 +36,8 @@ import { DocumentFormComponent } from './components/document-form/document-form.
         CompanyFormComponent,
         ExporterFormComponent,
         AttachFormComponent,
-        DocumentFormComponent
+        DocumentFormComponent,
+        TabsModule
     ],
     templateUrl: './application-form.component.html',
     styleUrls: ['./application-form.component.css']
@@ -50,10 +52,7 @@ export class ApplicationFormComponent implements OnInit {
     // Workflow definitions
     importSteps = [
         { label: 'ព័ត៌មានទូទៅ' },
-        { label: 'ព័ត៌មានអ្នកស្នើសុំ និងក្រុមហ៊ុន' },
-        { label: 'ព័ត៌មានអ្នកនាំចេញ' },
-        { label: 'ឯកសារភ្ជាប់' },
-        { label: 'ឯកសារស្នើសុំ' }
+        { label: 'ព័ត៌មានអ្នកស្នើសុំ ក្រុមហ៊ុន និងឯកសាររ' }
     ];
 
     certificateSteps = [
@@ -280,6 +279,12 @@ export class ApplicationFormComponent implements OnInit {
     prevStep() {
         if (this.currentStep() > 0) {
             this.currentStep.update(s => s - 1);
+        }
+    }
+
+    onStepChange(event: string | number | undefined) {
+        if (event !== undefined && event !== null) {
+            this.currentStep.set(Number(event));
         }
     }
 

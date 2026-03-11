@@ -87,12 +87,12 @@
 
 <!-- Change Password Modal -->
 <app-base-modal [(isOpen)]="showPasswordModal" title="Change Password">
-    <div class="mb-3">
+    <div>
         <app-base-input [label]="'New Password for ' + selectedUser()?.username" type="password" [(value)]="newPassword"
             placeholder="Enter new password"></app-base-input>
     </div>
     <ng-template #footer>
-        <app-base-button variant="warning" (btnClick)="changePassword()">Update Password</app-base-button>
+        <app-base-button variant="primary" (btnClick)="changePassword()">Update Password</app-base-button>
     </ng-template>
 </app-base-modal>
 
@@ -119,36 +119,33 @@
     <div class="mb-3">
         <app-base-input label="Current Email" [value]="selectedUser()?.email ?? ''" [disabled]="true"></app-base-input>
     </div>
-    <div class="mb-3">
-        <label class="form-label text-default small fw-medium">New Email</label>
-        <div class="input-group">
-            <input type="email" class="form-control" style="height: 40px;" [(ngModel)]="emailForm.newEmail"
-                placeholder="Enter new email address">
-            <button class="btn btn-primary" style="height: 40px; display: flex; align-items: center;" type="button"
-                (click)="sendVerificationCode()">Send Code</button>
+    <div>
+        <div class="d-flex gap-3">
+            <app-base-input class="flex-grow-1" label="New Email" [(value)]="emailForm.newEmail"></app-base-input>
+            <app-base-button variant="outline-primary" (btnClick)="sendVerificationCode()">Send Code</app-base-button>
         </div>
     </div>
 
     @if(emailForm.codeSent) {
-    <div class="mb-3 animate__animated animate__fadeIn mt-2">
+    <div class="mt-3 animate__animated animate__fadeIn">
         <app-base-input label="Verification Code Sent" [(value)]="emailForm.verificationCode"
             placeholder="Enter verification code"></app-base-input>
     </div>
     }
 
     <ng-template #footer>
-        <app-base-button variant="success" [isDisabled]="!emailForm.codeSent || !emailForm.verificationCode"
+        <app-base-button variant="primary" [isDisabled]="!emailForm.codeSent || !emailForm.verificationCode"
             (btnClick)="verifyAndChangeEmail()">Verify & Update Email</app-base-button>
     </ng-template>
 </app-base-modal>
 
 <!-- Change Role Modal -->
 <app-base-modal [(isOpen)]="showRoleModal" title="Change Role">
-    <div class="mb-3">
+    <div>
         <app-base-select-option [label]="'Role for ' + selectedUser()?.username" [(ngModel)]="roleForm.newRole"
             [options]="roleOptions"></app-base-select-option>
     </div>
     <ng-template #footer>
-        <app-base-button variant="info" (btnClick)="changeRole()">Update Role</app-base-button>
+        <app-base-button variant="primary" (btnClick)="changeRole()">Update Role</app-base-button>
     </ng-template>
 </app-base-modal>
